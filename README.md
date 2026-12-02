@@ -9,8 +9,8 @@
 > ⚠️ 이 저장소는 **누구나 볼 수 있습니다.** 주민등록번호·계좌번호·집 주소 같은 개인정보는 절대 넣지 마세요.
 
 > 📌 이 홈페이지는 저장소의 **`gh-pages` 브랜치**에 있는 파일을 그대로 게시합니다.
-> GitHub 의 Settings → Pages 에서 브랜치를 바꾸면 사이트가 비어 보일 수 있으니 그대로 두세요.
-> 제품을 올리는 모든 방법이 이 브랜치에 저장합니다.
+> `main` 브랜치는 같은 내용의 사본일 뿐입니다. 제품을 올리면 두 브랜치가 함께 맞춰지므로
+> 브랜치 이름은 신경 쓰지 않으셔도 됩니다. (Settings → Pages 의 브랜치를 바꾸면 사이트가 비어 보입니다.)
 
 ---
 
@@ -106,7 +106,7 @@ PC에서만 됩니다. (아래 4번 '처음 한 번만 하는 준비' 필요)
 2. **Git 설치** — <https://git-scm.com/download/win> (또는 GitHub Desktop)
 3. **폴더 받기** — 명령 창에서:
    ```
-   git clone -b gh-pages https://github.com/schjym/haneul-nongsa.git
+   git clone https://github.com/schjym/haneul-nongsa.git
    ```
    GitHub Desktop 을 쓰면 GitHub 에서 `Code → Open with GitHub Desktop` 으로 받아도 됩니다.
 4. 받은 폴더 안의 `제품추가.bat` 을 더블클릭합니다.

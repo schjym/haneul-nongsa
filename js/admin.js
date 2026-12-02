@@ -4,7 +4,8 @@
   'use strict';
 
   var REPO = 'schjym/haneul-nongsa';
-  var BRANCH = 'gh-pages';
+  var BRANCH = 'gh-pages';        // GitHub Pages 가 게시하는 브랜치
+  var MIRROR_BRANCH = 'main';     // 같은 커밋을 가리키게 맞춰 두는 사본 브랜치
   var API = 'https://api.github.com';
   var TOKEN_KEY = 'haneul_nongsa_admin_token';
   var PRODUCTS_PATH = 'data/products.json';
@@ -133,6 +134,26 @@
       });
   }
 
+  function syncMirror(commitSha) {
+    // gh-pages 에 커밋한 결과를 main 브랜치도 같은 커밋으로 옮겨 둔다.
+    if (!commitSha) return Promise.resolve();
+    return api('/repos/' + REPO + '/git/refs/heads/' + MIRROR_BRANCH, {
+      method: 'PATCH',
+      body: JSON.stringify({ sha: commitSha, force: true })
+    }).catch(function (err) {
+      if (err.status === 404 || err.status === 422) {
+        return api('/repos/' + REPO + '/git/refs', {
+          method: 'POST',
+          body: JSON.stringify({ ref: 'refs/heads/' + MIRROR_BRANCH, sha: commitSha })
+        });
+      }
+      throw err;
+    }).catch(function (err) {
+      // 사본 브랜치를 못 맞춰도 사이트에는 반영되므로 알림만 남긴다
+      console.warn('main 사본 브랜치를 맞추지 못했습니다:', err && err.message);
+    });
+  }
+
   function saveProducts(message) {
     var text = JSON.stringify(products, null, 2) + '\n';
     var body = {
@@ -147,7 +168,8 @@
       body: JSON.stringify(body)
     }).then(function (data) {
       if (data && data.content && data.content.sha) sha = data.content.sha;
-      return data;
+      var commitSha = data && data.commit && data.commit.sha;
+      return syncMirror(commitSha).then(function () { return data; });
     });
   }
 

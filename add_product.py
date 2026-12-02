@@ -131,6 +131,15 @@ def run_git(args):
     )
 
 
+def sync_from_github():
+    """다른 곳(관리자 화면 등)에서 먼저 올린 내용을 받아온다."""
+    fetch = run_git(["fetch", "origin", "gh-pages"])
+    if fetch.returncode != 0:
+        print("  ! GitHub 에서 최신 내용을 받지 못했습니다. 지금 있는 파일로 계속합니다.")
+        return
+    run_git(["pull", "--rebase", "--autostash", "origin", "gh-pages"])
+
+
 def main():
     line("=")
     print("  하늘농사 — 제품 추가")
@@ -142,6 +151,11 @@ def main():
         print("README.md 의 '처음 한 번만 하는 준비' 를 먼저 해 주세요.")
         sys.exit(1)
 
+    if run_git(["rev-parse", "--is-inside-work-tree"]).returncode != 0:
+        print("git 을 찾지 못했습니다. GitHub Desktop 에서 직접 커밋해 주세요.")
+        sys.exit(1)
+
+    sync_from_github()
     products = load_products()
 
     print()
@@ -187,16 +201,7 @@ def main():
     print("data/products.json 에 추가했습니다: %s" % name)
 
     # ── GitHub 에 올리기 ──────────────────────────────
-    if run_git(["rev-parse", "--is-inside-work-tree"]).returncode != 0:
-        print("git 을 찾지 못했습니다. GitHub Desktop 에서 직접 커밋해 주세요.")
-        return
-
     run_git(["add", "-A"])
-    branch = run_git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
-    if branch and branch != "gh-pages":
-        print("  ! 지금 브랜치가 '%s' 입니다. 홈페이지는 gh-pages 브랜치를 봅니다." % branch)
-        print("    터미널에서 'git checkout gh-pages' 로 바꾼 뒤 다시 실행해 주세요.")
-
     commit = run_git(["commit", "-m", "제품 추가: %s" % name])
     if commit.returncode != 0:
         if "nothing to commit" in (commit.stdout + commit.stderr):
@@ -206,13 +211,17 @@ def main():
             print((commit.stderr or commit.stdout).strip())
             return
 
-    push = run_git(["push", "origin", "HEAD"])
+    # 사이트가 게시되는 gh-pages 브랜치로 올린다
+    push = run_git(["push", "origin", "HEAD:gh-pages"])
     if push.returncode != 0:
         print("GitHub 에 올리지 못했습니다(커밋은 이 컴퓨터에 남아 있습니다).")
         print((push.stderr or push.stdout).strip())
         print()
         print("인터넷 연결을 확인하고 GitHub Desktop 에서 'Push origin' 을 눌러 주세요.")
         return
+
+    # main 브랜치도 같은 커밋을 가리키게 맞춰 둔다 (사본)
+    run_git(["push", "--force", "origin", "HEAD:main"])
 
     print()
     line("=")
