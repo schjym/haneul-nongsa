@@ -4,7 +4,7 @@
   'use strict';
 
   var REPO = 'schjym/haneul-nongsa';
-  var BRANCH = 'main';
+  var BRANCH = 'gh-pages';
   var API = 'https://api.github.com';
   var TOKEN_KEY = 'haneul_nongsa_admin_token';
   var PRODUCTS_PATH = 'data/products.json';

@@ -192,6 +192,11 @@ def main():
         return
 
     run_git(["add", "-A"])
+    branch = run_git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
+    if branch and branch != "gh-pages":
+        print("  ! 지금 브랜치가 '%s' 입니다. 홈페이지는 gh-pages 브랜치를 봅니다." % branch)
+        print("    터미널에서 'git checkout gh-pages' 로 바꾼 뒤 다시 실행해 주세요.")
+
     commit = run_git(["commit", "-m", "제품 추가: %s" % name])
     if commit.returncode != 0:
         if "nothing to commit" in (commit.stdout + commit.stderr):
