@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하늘농사 — 고추·구기자</title>
+<meta name="description" content="하늘농사는 시골에서 직접 기른 고추와 구기자를 전화·문자로 주문받아 택배로 보내 드립니다.">
+<meta name="theme-color" content="#faf6ef">
+<meta property="og:title" content="하늘농사 — 고추·구기자">
+<meta property="og:description" content="시골에서 직접 기른 고추와 구기자. 전화·문자로 주문받습니다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="16" fill="#3f6b45"></circle>
+        <path d="M16 25.5c0-6.4 3.2-10.6 8.4-12.6-.9 6.2-4 10.4-8.4 12.6z" fill="#f3ead6"></path>
+        <path d="M16 25.5c0-4.2-2-7.6-6.2-9.7 1 4.5 3.1 7.8 6.2 9.7z" fill="#cddcc4"></path>
+      </svg>
+      <span data-site="brand">하늘농사</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#products">제품</a>
+      <a href="#farm">농장</a>
+      <a href="#order">주문안내</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="hero-kicker">시골에서 직접 기른</p>
+      <h1 data-site="brand">하늘농사</h1>
+      <p class="hero-tagline" data-site="tagline">하늘이 내린 땅에서, 직접 기른 것을 정직하게 보냅니다.</p>
+      <p class="hero-note" data-site="heroNote">전화·문자로 주문받고, 택배로 보내 드립니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">제품 보기</a>
+        <a class="btn btn-ghost" href="#contact">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>내놓은 것</h2>
+        <p>그해 기른 만큼만 올립니다. 가격과 남은 수량은 전화·문자로 문의해 주세요.</p>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite">
+        <p class="loading">제품을 불러오는 중입니다…</p>
+      </div>
+      <p id="products-error" class="notice" hidden>
+        제품 목록을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.
+      </p>
+    </div>
+  </section>
+
+  <section id="farm" class="section section-alt">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <h2>농장 이야기</h2>
+      </div>
+      <div id="farm-intro" class="prose"></div>
+    </div>
+  </section>
+
+  <section id="order" class="section">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <h2>주문·배송 안내</h2>
+      </div>
+      <ul id="order-guide" class="guide"></ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-contact">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <h2>문의</h2>
+        <p>궁금한 점은 편하게 연락 주세요. 전화를 못 받으면 문자로 남겨 주시면 다시 연락드립니다.</p>
+      </div>
+      <div id="contact-actions" class="contact-actions"></div>
+      <p id="contact-empty" class="notice" hidden>연락처를 준비하고 있습니다. 조금만 기다려 주세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand" data-site="brand">하늘농사</p>
+    <dl id="biz-info" class="biz-info" hidden></dl>
+    <p class="copyright">© <span id="year">2026</span> 하늘농사</p>
+    <p class="footer-admin"><a href="admin.html">관리자</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap"><p class="notice">이 화면은 자바스크립트가 켜져 있어야 제품 목록이 보입니다. 전화·문자로 문의해 주세요.</p></div>
+</noscript>
+
+<script src="js/app.js"></script>
+</body>
+</html>

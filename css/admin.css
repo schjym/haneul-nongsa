@@ -1,0 +1,288 @@
+/* 하늘농사 관리자 화면 */
+.admin-body { background: var(--bg); }
+
+.admin-main { padding: 28px 0 80px; }
+
+.admin-main h1 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.admin-main h2 {
+  margin: 40px 0 14px;
+  font-size: 1.2rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 20px;
+}
+
+.brand small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  vertical-align: 2px;
+}
+
+.lead { margin: 0 0 22px; color: var(--ink-soft); font-size: 0.98rem; }
+
+/* ── 폼 ─────────────────────────────── */
+.stack { display: grid; gap: 10px; }
+
+.field { display: grid; gap: 6px; }
+.field-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.req { color: var(--clay); }
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d8cbb5;
+  border-radius: 10px;
+  padding: 12px 13px;
+  min-height: 46px;
+}
+
+input[type="file"] { padding: 9px 10px; background: #fbf8f2; }
+
+textarea { resize: vertical; line-height: 1.6; }
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid rgba(63, 107, 69, 0.35);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+.hint { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.form-error {
+  margin: 4px 0 0;
+  padding: 11px 13px;
+  background: #fdf0ec;
+  border: 1px solid #edc6b8;
+  border-radius: 10px;
+  color: #8d2f16;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.security-note {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  background: #f6f2e8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.help { margin-top: 18px; font-size: 0.92rem; }
+
+.help summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green-dark);
+  padding: 8px 0;
+}
+
+.help ol { margin: 6px 0 0; padding-left: 20px; color: var(--ink-soft); }
+.help li { margin-bottom: 7px; }
+.help code {
+  background: #f0ece2;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.86em;
+}
+
+/* ── 상태 바 ─────────────────────────── */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-text { font-size: 0.92rem; color: var(--ink-soft); }
+.status-text span { color: var(--muted); }
+
+.status-actions { display: flex; gap: 8px; }
+
+.pages-note {
+  margin: 14px 0 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ── 카드 폼 ─────────────────────────── */
+.card-form {
+  padding: 18px 16px;
+  border: 1px dashed #d5c7ae;
+  border-radius: 14px;
+  background: #fdfaf3;
+}
+
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.image-preview img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #eae6dd;
+}
+
+/* ── 제품 목록 ───────────────────────── */
+.admin-list { display: grid; gap: 12px; }
+
+.admin-item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  padding: 14px;
+  background: #fdfaf3;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.ai-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e9e5dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #948c7e;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.ai-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.ai-main { min-width: 0; }
+
+.ai-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.ai-name span { font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+
+.ai-meta { margin: 2px 0 0; font-size: 0.88rem; color: var(--green-dark); font-weight: 600; }
+
+.ai-desc {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.tag {
+  font-size: 0.74rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eee7d8;
+  color: #6d6151;
+  font-weight: 600;
+}
+
+.tag.soldout { background: #f3ddd3; color: #93412a; }
+.tag.hidden { background: #e6e2da; color: #7a7365; }
+
+.ai-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.ai-actions button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 7px 12px;
+  min-height: 38px;
+  border-radius: 9px;
+  border: 1px solid #d8cbb5;
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.ai-actions button:hover { background: #f4efe4; }
+
+.ai-actions button.danger { color: #9a3418; border-color: #e6c3b6; }
+.ai-actions button.danger:hover { background: #fdf0ec; }
+
+.ai-actions .grow { flex: 1 1 auto; }
+
+/* ── 토스트 ──────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: #2f5234;
+  color: #fff;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(34, 28, 18, 0.28);
+  z-index: 50;
+}
+
+.toast.is-error { background: #8d2f16; }
+
+.loading { color: var(--muted); font-size: 0.92rem; }
+
+@media (min-width: 640px) {
+  .panel { padding: 30px 28px; }
+  .admin-item { grid-template-columns: 96px 1fr; }
+  .ai-thumb { width: 96px; height: 96px; }
+  .card-form .field-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 379px) {
+  .field-row { grid-template-columns: 1fr; }
+  .admin-item { grid-template-columns: 64px 1fr; gap: 10px; }
+  .ai-thumb { width: 64px; height: 64px; }
+}

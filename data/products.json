@@ -1,0 +1,24 @@
+[
+  {
+    "id": "gochu",
+    "name": "건고추",
+    "unit": "1kg",
+    "price": 0,
+    "priceText": "가격 문의",
+    "desc": "해를 듬뿍 받고 잘 말린 국산 건고추입니다. 요리하기 좋게 골라 두었습니다.",
+    "image": "images/gochu.jpg",
+    "soldout": false,
+    "visible": true
+  },
+  {
+    "id": "gugija",
+    "name": "구기자",
+    "unit": "500g",
+    "price": 0,
+    "priceText": "가격 문의",
+    "desc": "잘 익은 구기자를 골라 말린 것입니다. 차로 우려 마시기 좋습니다.",
+    "image": "images/gugija.jpg",
+    "soldout": false,
+    "visible": true
+  }
+]
