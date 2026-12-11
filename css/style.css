@@ -431,7 +431,6 @@ a { color: var(--green-dark); }
 
 .col-price,
 .price-value {
-  text-align: right;
   font-weight: 700;
   color: var(--green-dark);
   font-variant-numeric: tabular-nums;
@@ -440,14 +439,13 @@ a { color: var(--green-dark); }
 
 .col-status,
 .price-status {
-  text-align: center;
   white-space: nowrap;
 }
 
 /* 칸 너비 — 품목이 남는 폭을 가져가고, 숫자 열은 좁게 */
-.price-table .col-unit { width: 17%; }
-.price-table .col-price { width: 24%; }
-.price-table .col-status { width: 14%; }
+.price-table .col-unit { width: 17%; text-align: left; }
+.price-table .col-price { width: 24%; text-align: right; }
+.price-table .col-status { width: 14%; text-align: center; }
 
 .price-table .price-value { text-align: right; }
 .price-table .price-status { text-align: center; }
