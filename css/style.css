@@ -420,6 +420,7 @@ a { color: var(--green-dark); }
   font-weight: 700;
   color: var(--ink);
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .price-unit {
@@ -442,6 +443,14 @@ a { color: var(--green-dark); }
   text-align: center;
   white-space: nowrap;
 }
+
+/* 칸 너비 — 품목이 남는 폭을 가져가고, 숫자 열은 좁게 */
+.price-table .col-unit { width: 17%; }
+.price-table .col-price { width: 24%; }
+.price-table .col-status { width: 14%; }
+
+.price-table .price-value { text-align: right; }
+.price-table .price-status { text-align: center; }
 
 .status-pill {
   display: inline-block;
