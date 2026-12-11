@@ -658,7 +658,11 @@
 
   function onSiteSubmit(ev) {
     ev.preventDefault();
-    if (!site) return;
+    // 사이트 설정을 못 읽었으면 빈 파일로 덮어써 다른 값이 날아갈 수 있으므로 막는다
+    if (!site || !Object.keys(site).length) {
+      siteError('사이트 설정을 불러오지 못해 저장하지 않았습니다. 위의 [새로 고침]을 눌러 다시 시도해 주세요.');
+      return;
+    }
 
     var btn = qs('#site-save-btn');
     var note = qs('#s-shipping-note').value.trim();
