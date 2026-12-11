@@ -9,11 +9,14 @@
   var API = 'https://api.github.com';
   var TOKEN_KEY = 'haneul_nongsa_admin_token';
   var PRODUCTS_PATH = 'data/products.json';
+  var SITE_PATH = 'data/site.json';
   var MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
   var token = '';
   var products = [];
   var sha = null;
+  var site = null;
+  var siteSha = null;
   var editingId = null;
   var editImage = '';
   var busy = false;
@@ -173,6 +176,54 @@
     });
   }
 
+  /* ── 사이트 문구(data/site.json) 읽기/쓰기 ─── */
+  function loadSite() {
+    return api('/repos/' + REPO + '/contents/' + SITE_PATH + '?ref=' + encodeURIComponent(BRANCH))
+      .then(function (data) {
+        if (!data || !data.content) throw new ApiError(0, '사이트 설정 파일을 읽지 못했습니다.');
+        var parsed = JSON.parse(b64DecodeUtf8(data.content));
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new ApiError(0, '사이트 설정 파일 형식이 올바르지 않습니다.');
+        }
+        site = parsed;
+        siteSha = data.sha;
+        return site;
+      })
+      .catch(function (err) {
+        if (err && err.status === 404) { site = {}; siteSha = null; return site; }
+        throw err;
+      });
+  }
+
+  function saveSite(message) {
+    var body = {
+      message: message,
+      content: b64EncodeUtf8(JSON.stringify(site, null, 2) + '\n'),
+      branch: BRANCH
+    };
+    if (siteSha) body.sha = siteSha;
+
+    return api('/repos/' + REPO + '/contents/' + SITE_PATH, {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    }).then(function (data) {
+      if (data && data.content && data.content.sha) siteSha = data.content.sha;
+      var commitSha = data && data.commit && data.commit.sha;
+      return syncMirror(commitSha).then(function () { return data; });
+    });
+  }
+
+  function loadAll() {
+    return Promise.all([
+      loadProducts(),
+      loadSite().catch(function (err) {
+        console.warn('사이트 설정을 읽지 못했습니다:', err && err.message);
+        site = site || {};
+        return site;
+      })
+    ]);
+  }
+
   function uploadImage(file, id) {
     if (file.size > MAX_IMAGE_BYTES) {
       throw new Error('사진이 너무 큽니다(8MB 초과). 더 작은 사진으로 해 주세요.');
@@ -325,6 +376,51 @@
   }
 
   /* ── 폼 채우기/비우기 ───────────────────── */
+  function parseOptionsField(text) {
+    var lines = String(text || '').split(/\r?\n/);
+    var out = [];
+
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (!raw) continue;
+
+      var cut = raw.search(/[,，\t|·]/);
+      if (cut < 0) {
+        throw new Error((i + 1) + '번째 줄이 이상합니다. "단위, 가격" 형식으로 적어 주세요. (예: 1kg, 15000)');
+      }
+
+      var unit = raw.slice(0, cut).trim();
+      var priceRaw = raw.slice(cut + 1).trim();
+      if (!unit) throw new Error((i + 1) + '번째 줄에 단위가 비었습니다.');
+
+      var opt = { unit: unit, price: 0 };
+      if (!priceRaw || /문의/.test(priceRaw)) {
+        opt.priceText = priceRaw || '가격 문의';
+      } else {
+        var num = Number(priceRaw.replace(/[,\s원]/g, ''));
+        if (!isFinite(num) || num < 0) {
+          throw new Error((i + 1) + '번째 줄의 가격을 숫자로 적어 주세요. 모르면 "가격 문의"라고 쓰세요.');
+        }
+        opt.price = Math.round(num);
+        if (!opt.price) opt.priceText = '가격 문의';
+      }
+
+      out.push(opt);
+    }
+
+    return out;
+  }
+
+  function optionsToText(options) {
+    return (Array.isArray(options) ? options : []).map(function (opt) {
+      if (!opt || typeof opt !== 'object') return '';
+      var unit = opt.unit ? String(opt.unit) : '';
+      var n = Number(opt.price);
+      var price = isFinite(n) && n > 0 ? String(Math.round(n)) : (opt.priceText || '가격 문의');
+      return unit + ', ' + price;
+    }).filter(function (line) { return line; }).join('\n');
+  }
+
   function resetForm() {
     editingId = null;
     editImage = '';
@@ -347,6 +443,7 @@
     qs('#p-unit').value = p.unit || '';
     qs('#p-price').value = Number(p.price) > 0 ? String(p.price) : '';
     qs('#p-pricetext').value = p.priceText || '';
+    qs('#p-options').value = optionsToText(p.options);
     qs('#p-desc').value = p.desc || '';
     qs('#p-image').value = '';
     formError('');
@@ -422,8 +519,9 @@
   }
 
   function refresh() {
-    return loadProducts().then(function () {
+    return loadAll().then(function () {
       renderList();
+      fillSiteForm();
     }).catch(function (err) {
       var status = qs('#list-status');
       status.hidden = false;
@@ -479,6 +577,15 @@
       return;
     }
 
+    var options;
+    try {
+      options = parseOptionsField(qs('#p-options').value);
+    } catch (err) {
+      formError(err.message);
+      qs('#p-options').focus();
+      return;
+    }
+
     var base = editingId ? products.find(function (p) { return p.id === editingId; }) : null;
     if (editingId && !base) { formError('고칠 제품을 찾지 못했습니다. 새로 고침해 주세요.'); return; }
 
@@ -486,17 +593,24 @@
     var priceText = qs('#p-pricetext').value.trim();
     var file = qs('#p-image').files && qs('#p-image').files[0];
 
-    var product = {
-      id: id,
-      name: name,
-      unit: qs('#p-unit').value.trim(),
-      price: priceNum,
-      priceText: priceText || (priceNum > 0 ? '' : '가격 문의'),
-      desc: qs('#p-desc').value.trim(),
-      image: editImage || '',
-      soldout: base ? Boolean(base.soldout) : false,
-      visible: base ? base.visible !== false : true
-    };
+    // 고칠 때는 기존 항목의 다른 칸(options 등)을 잃지 않도록 복사해서 고친다
+    var product = base
+      ? JSON.parse(JSON.stringify(base))
+      : { id: id, name: '', unit: '', price: 0, priceText: '', desc: '', image: '', soldout: false, visible: true };
+
+    product.id = id;
+    product.name = name;
+    product.unit = qs('#p-unit').value.trim();
+    product.price = priceNum;
+    product.priceText = priceText || (priceNum > 0 ? '' : '가격 문의');
+    product.desc = qs('#p-desc').value.trim();
+    product.image = editImage || '';
+    if (!base) {
+      product.soldout = false;
+      product.visible = true;
+    }
+    if (options.length) product.options = options;
+    else delete product.options;
 
     setBusy(true);
     formError('');
@@ -526,6 +640,52 @@
     });
   }
 
+  /* ── 가격표·배송 안내 문구 ───────────────── */
+  function siteError(message) {
+    var box = qs('#site-form-error');
+    if (!box) return;
+    if (!message) { box.hidden = true; box.textContent = ''; return; }
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  function fillSiteForm() {
+    site = site || {};
+    qs('#s-shipping-note').value = typeof site.shippingNote === 'string' ? site.shippingNote : '';
+    qs('#s-price-updated').value = typeof site.priceTableUpdated === 'string' ? site.priceTableUpdated : '';
+    siteError('');
+  }
+
+  function onSiteSubmit(ev) {
+    ev.preventDefault();
+    if (!site) return;
+
+    var btn = qs('#site-save-btn');
+    var note = qs('#s-shipping-note').value.trim();
+    var updated = qs('#s-price-updated').value.trim();
+
+    if (note) site.shippingNote = note;
+    else delete site.shippingNote;
+
+    if (updated) site.priceTableUpdated = updated;
+    else delete site.priceTableUpdated;
+
+    btn.disabled = true;
+    btn.textContent = '저장하는 중…';
+    siteError('');
+
+    saveSite('가격표 안내 문구 수정').then(function () {
+      btn.disabled = false;
+      btn.textContent = '안내 문구 저장';
+      toast('안내 문구를 저장했습니다. 사이트에 1~2분 뒤 반영됩니다.');
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = '안내 문구 저장';
+      siteError(err.message || '저장하지 못했습니다.');
+      loadSite().then(fillSiteForm).catch(function () {});
+    });
+  }
+
   /* ── 로그인 ───────────────────────────── */
   function onLogin(ev) {
     ev.preventDefault();
@@ -544,13 +704,14 @@
     btn.textContent = '확인하는 중…';
     token = value;
 
-    loadProducts().then(function () {
+    loadAll().then(function () {
       writeToken(value);
       btn.disabled = false;
       btn.textContent = '저장하고 들어가기';
       input.value = '';
       showPanel();
       renderList();
+      fillSiteForm();
       qs('#login-error').hidden = true;
       toast('들어왔습니다. 제품을 올리거나 고칠 수 있습니다.');
     }).catch(function (err) {
@@ -566,8 +727,13 @@
     token = '';
     products = [];
     sha = null;
+    site = null;
+    siteSha = null;
     resetForm();
     qs('#admin-list').textContent = '';
+    qs('#s-shipping-note').value = '';
+    qs('#s-price-updated').value = '';
+    siteError('');
     showLogin();
   }
 
@@ -575,6 +741,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     qs('#login-form').addEventListener('submit', onLogin);
     qs('#product-form').addEventListener('submit', onSubmit);
+    qs('#site-form').addEventListener('submit', onSiteSubmit);
     qs('#cancel-edit-btn').addEventListener('click', resetForm);
     qs('#remove-image-btn').addEventListener('click', removeImage);
     qs('#p-image').addEventListener('change', onImagePick);
@@ -595,9 +762,10 @@
     if (!saved) { showLogin(); return; }
 
     token = saved;
-    loadProducts().then(function () {
+    loadAll().then(function () {
       showPanel();
       renderList();
+      fillSiteForm();
     }).catch(function (err) {
       if (err.status === 401 || err.status === 403 || err.status === 404) {
         dropToken();

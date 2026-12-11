@@ -110,6 +110,12 @@
         </div>
 
         <div class="field">
+          <label for="p-options">용량별 가격 (선택)</label>
+          <textarea id="p-options" rows="2" placeholder="1kg, 15000&#10;500g, 8000"></textarea>
+          <p class="hint">한 줄에 <code>단위, 가격</code> 하나씩 적습니다. 여기에 적으면 위 단위·가격 대신 이 목록이 가격표에 나옵니다. 가격을 모르면 <code>가격 문의</code>라고 적으세요.</p>
+        </div>
+
+        <div class="field">
           <label for="p-desc">설명</label>
           <textarea id="p-desc" rows="3" maxlength="300" placeholder="짧게 한두 문장"></textarea>
         </div>
@@ -134,6 +140,26 @@
       <h2>올라가 있는 제품</h2>
       <div id="list-status" class="loading">불러오는 중입니다…</div>
       <div id="admin-list" class="admin-list"></div>
+
+      <h2>가격표·배송 안내 문구</h2>
+      <form id="site-form" class="stack card-form" autocomplete="off">
+        <div class="field">
+          <label for="s-shipping-note">가격표 아래 배송비 안내</label>
+          <textarea id="s-shipping-note" rows="2" maxlength="200" placeholder="예: 택배비는 3kg까지 4,000원입니다."></textarea>
+          <p class="hint">비우면 사이트 가격표 아래에 이 줄이 나오지 않습니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="s-price-updated">가격 기준일 (선택)</label>
+          <input id="s-price-updated" type="text" maxlength="30" placeholder="예: 2026-12-11">
+          <p class="hint">비우면 표시하지 않습니다. 날짜로 적으면 '가격 기준일: 2026-12-11' 처럼 나옵니다.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="site-save-btn">안내 문구 저장</button>
+        </div>
+        <p id="site-form-error" class="form-error" hidden></p>
+      </form>
     </section>
 
   </div>

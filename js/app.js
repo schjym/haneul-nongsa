@@ -47,6 +47,48 @@
     return '가격 문의';
   }
 
+  function formatWon(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return '';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+
+  /* 가격표 한 칸의 문구: 숫자 가격이 있으면 '35,000원', 없으면 priceText, 그것도 없으면 '가격 문의' */
+  function entryLabel(entry) {
+    var won = formatWon(entry.price);
+    if (won) return won;
+    if (hasText(entry.priceText)) return entry.priceText.trim();
+    return '가격 문의';
+  }
+
+  /* 한 제품을 '단위·가격' 줄 목록으로 편다.
+     options 가 있으면 그 목록을, 없으면 제품 자체를 한 줄로 본다. */
+  function variantsOf(product) {
+    product = product || {};
+    var list = [];
+
+    (Array.isArray(product.options) ? product.options : []).forEach(function (opt) {
+      if (!opt || typeof opt !== 'object') return;
+      list.push({
+        unit: hasText(opt.unit) ? opt.unit.trim() : (hasText(product.unit) ? product.unit.trim() : ''),
+        price: Number(opt.price) || 0,
+        priceText: hasText(opt.priceText) ? opt.priceText.trim() : '',
+        soldout: typeof opt.soldout === 'boolean' ? opt.soldout : Boolean(product.soldout)
+      });
+    });
+
+    if (!list.length) {
+      list.push({
+        unit: hasText(product.unit) ? product.unit.trim() : '',
+        price: Number(product.price) || 0,
+        priceText: hasText(product.priceText) ? product.priceText.trim() : '',
+        soldout: Boolean(product.soldout)
+      });
+    }
+
+    return list;
+  }
+
   /* ── 사이트 문구 ─────────────────────────── */
   function applySite(site) {
     site = site || {};
@@ -221,7 +263,21 @@
     if (hasText(product.unit)) title.appendChild(el('span', 'card-unit', product.unit));
     body.appendChild(title);
 
-    body.appendChild(el('p', 'card-price', priceLabel(product)));
+    /* 용량별 가격(options)이 여러 개면 목록으로, 한 가지면 기존처럼 한 줄로 */
+    var variants = variantsOf(product);
+    if (variants.length > 1) {
+      var optList = el('ul', 'card-options');
+      variants.forEach(function (v) {
+        var li = el('li');
+        li.appendChild(el('span', 'opt-unit', v.unit || '기본'));
+        li.appendChild(el('span', 'opt-price', entryLabel(v)));
+        if (v.soldout) li.appendChild(el('span', 'opt-out', '품절'));
+        optList.appendChild(li);
+      });
+      body.appendChild(optList);
+    } else {
+      body.appendChild(el('p', 'card-price', priceLabel(product)));
+    }
 
     if (hasText(product.desc)) body.appendChild(el('p', 'card-desc', product.desc));
 
@@ -280,6 +336,85 @@
     if (errBox) errBox.hidden = true;
   }
 
+  /* ── 가격표 ───────────────────────────── */
+  function makeEmptyRow(text) {
+    var tr = el('tr');
+    var td = el('td', 'price-table-empty', text);
+    td.colSpan = 4;
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function makeStatusCell(soldout) {
+    var td = el('td', 'price-status');
+    td.appendChild(el('span', 'status-pill ' + (soldout ? 'is-out' : 'is-on'), soldout ? '품절' : '판매중'));
+    return td;
+  }
+
+  function renderPriceTable(products, site) {
+    var body = qs('#price-table-body');
+    if (!body) return;
+    body.textContent = '';
+
+    var list = (Array.isArray(products) ? products : []).filter(function (p) {
+      return p && p.visible !== false;
+    });
+
+    if (!list.length) {
+      body.appendChild(makeEmptyRow('지금은 가격표에 올린 품목이 없습니다. 다음 수확 때 다시 찾아 주세요.'));
+    }
+
+    list.forEach(function (product) {
+      var variants = variantsOf(product);
+
+      variants.forEach(function (v, index) {
+        var tr = el('tr');
+
+        if (!index) {
+          var nameCell = el('th', 'price-name', hasText(product.name) ? product.name : '제품');
+          nameCell.scope = variants.length > 1 ? 'rowgroup' : 'row';
+          if (variants.length > 1) nameCell.rowSpan = variants.length;
+          tr.appendChild(nameCell);
+        }
+
+        tr.appendChild(el('td', 'price-unit', v.unit || '—'));
+        tr.appendChild(el('td', 'price-value', entryLabel(v)));
+        tr.appendChild(makeStatusCell(v.soldout));
+        body.appendChild(tr);
+      });
+    });
+
+    applyPriceNotes(site || {});
+  }
+
+  function applyPriceNotes(site) {
+    var box = qs('#price-table-notes');
+    if (!box) return;
+    box.textContent = '';
+    var made = 0;
+
+    if (hasText(site.shippingNote)) {
+      box.appendChild(el('p', null, site.shippingNote.trim()));
+      made++;
+    }
+
+    if (hasText(site.priceTableUpdated)) {
+      var updated = site.priceTableUpdated.trim();
+      var looksLikeDate = /^\d{4}\s?[-./년]/.test(updated);
+      box.appendChild(el('p', 'updated', (looksLikeDate ? '가격 기준일: ' : '') + updated));
+      made++;
+    }
+
+    box.hidden = made === 0;
+  }
+
+  function renderPriceTableError() {
+    var body = qs('#price-table-body');
+    if (!body) return;
+    body.textContent = '';
+    body.appendChild(makeEmptyRow('가격표를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'));
+  }
+
   /* ── 시작 ─────────────────────────────── */
   var yearEl = qs('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -307,9 +442,12 @@
       if (grid) grid.textContent = '';
       var errBox = qs('#products-error');
       if (errBox) errBox.hidden = false;
+      renderPriceTableError();
+      applyPriceNotes(site);
       return;
     }
 
     renderProducts(products, site);
+    renderPriceTable(products, site);
   });
 })();

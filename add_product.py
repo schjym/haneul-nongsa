@@ -161,9 +161,24 @@ def main():
     print()
     print("지금 올라가 있는 제품: %d개" % len(products))
     for p in products:
-        price = p.get("priceText") or (
-            "%s원" % format(int(p.get("price", 0)), ",") if int(p.get("price", 0) or 0) > 0 else "가격 문의"
-        )
+        opts = p.get("options")
+        if isinstance(opts, list) and opts:
+            parts = []
+            for o in opts:
+                if not isinstance(o, dict):
+                    continue
+                o_price = int(o.get("price", 0) or 0)
+                label = (
+                    "%s원" % format(o_price, ",")
+                    if o_price > 0
+                    else (o.get("priceText") or "가격 문의")
+                )
+                parts.append("%s %s" % (o.get("unit", ""), label))
+            price = " / ".join(parts)
+        else:
+            price = p.get("priceText") or (
+                "%s원" % format(int(p.get("price", 0)), ",") if int(p.get("price", 0) or 0) > 0 else "가격 문의"
+            )
         print("  - %s %s / %s" % (p.get("name", "?"), p.get("unit", ""), price))
     print()
 
@@ -180,6 +195,35 @@ def main():
 
     desc = ask("짧은 설명 (예: 해를 듬뿍 받고 잘 말린 국산 건고추입니다)")
 
+    # ── 용량별 가격 (선택) ─────────────────────────────
+    print()
+    print("용량별로 가격을 따로 넣을 수 있습니다. (예: 1kg, 500g, 3kg)")
+    print("안 넣으려면 그냥 엔터를 치면 됩니다.")
+    options = []
+    while len(options) < 8:
+        opt_unit = ask("추가할 용량 (예: 500g, 그만하려면 엔터)")
+        if not opt_unit:
+            break
+        opt_price = None
+        while opt_price is None:
+            raw_opt = ask("%s 가격 (숫자만. 모르면 엔터 → '가격 문의')" % opt_unit)
+            opt_price = parse_price(raw_opt)
+            if opt_price is None:
+                print("  ! 숫자로 적어 주세요. 예: 8000")
+        options.append({
+            "unit": opt_unit,
+            "price": opt_price,
+            "priceText": "" if opt_price > 0 else "가격 문의",
+        })
+
+    if options:
+        # 앞에서 넣은 단위·가격도 목록의 첫 줄로 함께 넣는다
+        options.insert(0, {
+            "unit": unit,
+            "price": price,
+            "priceText": "" if price > 0 else "가격 문의",
+        })
+
     image = pick_image(products, product_id)
 
     product = {
@@ -193,6 +237,8 @@ def main():
         "soldout": False,
         "visible": True,
     }
+    if options:
+        product["options"] = options
 
     products.append(product)
     save_products(products)
