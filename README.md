@@ -2,6 +2,8 @@
 
 시골에서 직접 기른 고추·구기자를 소개하고, 전화·문자로 주문받는 홈페이지입니다.
 
+> 🔄 **2026-12-20 최신본 동기화** — 실제로 게시되는 첫 화면은 `index.html` 한 파일과 `assets/`(품목 사진 7장 · 공유 QR)로 이루어져 있습니다. 별도 빌드 없이 그대로 열립니다. 아래 1~7번의 관리자 화면 · `data/*.json` · `제품추가.bat` 안내는 이전 버전용이며, 파일은 저장소에 그대로 남아 있습니다.
+
 - **사이트 주소**: <https://schjym.github.io/haneul-nongsa/>
 - **관리자 화면**: <https://schjym.github.io/haneul-nongsa/admin.html>
 - 저장소: `schjym/haneul-nongsa` (공개)

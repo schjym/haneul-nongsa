@@ -1,139 +1,1722 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하늘농사 — 고추·구기자</title>
-<meta name="description" content="하늘농사는 시골에서 직접 기른 고추와 구기자를 전화·문자로 주문받아 택배로 보내 드립니다.">
-<meta name="theme-color" content="#faf6ef">
-<meta property="og:title" content="하늘농사 — 고추·구기자">
-<meta property="og:description" content="시골에서 직접 기른 고추와 구기자. 전화·문자로 주문받습니다.">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="css/style.css?v=20261211">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>하늘농사 홈페이지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f8f2; --surface:#ffffff; --surface2:#eaf3e6;
+        --ink:#17281b; --muted:#5a6d5e; --line:#d8e5d3;
+        --green:#1e5c33; --green-deep:#123d21; --sky:#2e7fb8;
+        --accent:#e8871e; --chip:#eef6ea;
+        --shadow:0 10px 30px rgba(18,61,33,.10);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1710; --surface:#16241a; --surface2:#1c2f21;
+          --ink:#eaf3ea; --muted:#a7bda9; --line:#2a4231;
+          --green:#7fc98f; --green-deep:#a8dcb2; --sky:#7cc0e8;
+          --accent:#f2a54a; --chip:#1c2f21;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Noto Sans KR",system-ui,sans-serif;
+        line-height:1.65; -webkit-font-smoothing:antialiased;
+        padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      }
+      button{min-height:36px;font:inherit;cursor:pointer}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="16" fill="#3f6b45"></circle>
-        <path d="M16 26.5V14.5" stroke="#f3ead6" stroke-width="1.9" stroke-linecap="round"></path>
-        <path d="M16 16.5c0-3.9-2.8-6.9-6.9-6.9 0 4 2.8 6.9 6.9 6.9z" fill="#dfe8d5"></path>
-        <path d="M16 20.2c0-3.2 2.3-5.7 5.7-5.7 0 3.4-2.3 5.7-5.7 5.7z" fill="#f3ead6"></path>
-      </svg>
-      <span data-site="brand">하늘농사</span>
-    </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#products">제품</a>
-      <a href="#price-table">가격표</a>
-      <a href="#farm">농장</a>
-      <a href="#order">주문안내</a>
-      <a href="#contact">문의</a>
-    </nav>
-  </div>
-</header>
+      /* Hero */
+      .hero{
+        background:
+          radial-gradient(720px 340px at 85% -60px, rgba(46,127,184,.28), transparent 65%),
+          linear-gradient(160deg, var(--green-deep), var(--green) 70%);
+        color:#f2f8f0; padding:52px 0 44px;
+      }
+      @media (prefers-color-scheme: dark){
+        .hero{background:radial-gradient(720px 340px at 85% -60px, rgba(124,192,232,.20), transparent 65%),linear-gradient(160deg,#0a2413,#17452a 70%);color:#eef7ee}
+      }
+      .badge{
+        display:inline-block;padding:5px 14px;border-radius:999px;
+        background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+        font-size:13px;font-weight:700;letter-spacing:.02em;
+      }
+      .hero h1{
+        font-family:"Noto Serif KR",serif;font-weight:900;
+        font-size:clamp(34px,6vw,56px);line-height:1.18;margin:18px 0 12px;
+      }
+      .hero p.lead{margin:0;max-width:620px;font-size:clamp(15px,2.4vw,18px);opacity:.94}
+      .hero .meta{margin-top:20px;font-size:13.5px;opacity:.85}
+      .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;
+        padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;
+        border:1px solid transparent;min-height:48px;
+      }
+      .btn-solid{background:#fff;color:#123d21}
+      .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+      .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:36px;align-items:center}
+      @media (max-width:780px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+      .share-card{
+        background:#fff;color:#123d21;border-radius:20px;padding:18px;
+        text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.22);
+      }
+      @media (max-width:780px){.share-card{max-width:320px}}
+      .share-card .share-title{margin:0 0 12px;font-weight:900;font-size:16px}
+      .share-card img{width:184px;height:184px;display:block;margin:0 auto}
+      .share-card .share-desc{margin:12px 0 0;font-size:13px;color:#5a6d5e}
+      .share-url{
+        margin:8px 0 14px;font-size:11px;line-height:1.5;color:#5a6d5e;
+        word-break:break-all;user-select:all;
+      }
+      .share-copy{
+        width:100%;background:#1e5c33;color:#fff;border:none;border-radius:12px;
+        padding:13px 16px;font-weight:900;min-height:50px;font-size:15px;
+      }
+      .share-copy:active{background:#123d21}
+      .share-dl{
+        display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#1e5c33;
+      }
 
-<main id="top">
+      section{padding:44px 0 8px}
+      h2{font-family:"Noto Serif KR",serif;font-size:clamp(24px,4vw,32px);margin:0 0 6px;color:var(--green-deep)}
+      .sub{color:var(--muted);margin:0 0 24px;font-size:15px}
 
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <p class="hero-kicker">시골에서 직접 기른</p>
-      <h1 data-site="brand">하늘농사</h1>
-      <p class="hero-tagline" data-site="tagline">하늘이 내린 땅에서, 직접 기른 것을 정직하게 보냅니다.</p>
-      <p class="hero-note" data-site="heroNote">전화·문자로 주문받고, 택배로 보내 드립니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#products">제품 보기</a>
-        <a class="btn btn-ghost" href="#contact">문의하기</a>
+      /* Product cards */
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.grid{grid-template-columns:1fr}}
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+      }
+      .card img{width:100%;height:210px;object-fit:cover;display:block;background:#fff}
+      .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+      .card h3{margin:0;font-size:21px}
+      .card .desc{margin:0;color:var(--muted);font-size:14px}
+      .card .spec{margin:0;font-size:13px;font-weight:700;color:var(--green-deep)}
+      .opts{display:flex;flex-wrap:wrap;gap:8px}
+      .opt{
+        border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:12px;padding:8px 13px;font-size:14px;font-weight:500;text-align:left;
+      }
+      .opt b{display:block;font-size:15px}
+      .opt[aria-pressed="true"]{border-color:var(--green);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--green)}
+      .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+      .qty{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+      .qty button{width:38px;height:38px;border:none;border-radius:999px;background:var(--chip);color:var(--ink);font-size:18px;font-weight:700}
+      .qty output{min-width:34px;text-align:center;font-weight:700}
+      .line-total{font-weight:900;font-size:17px;color:var(--green-deep);text-align:right}
+      .line-total small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+
+      .note{
+        margin-top:18px;background:var(--surface2);border:1px solid var(--line);
+        border-radius:16px;padding:16px 20px;font-size:14.5px;
+      }
+      .note b{color:var(--green-deep)}
+      .order-main{
+        background:var(--green-deep);color:#f2f8f0;border-radius:20px;
+        padding:22px 24px;margin:0 0 20px;box-shadow:var(--shadow);
+      }
+      @media (prefers-color-scheme: dark){.order-main{background:#17452a;color:#eef7ee}}
+      .order-main h3{margin:0 0 8px;font-size:20px}
+      .order-main p{margin:0;font-size:15px}
+      .order-main ol{margin:14px 0 0;padding-left:22px;display:grid;gap:6px;font-size:15px}
+      .order-main b{color:#ffd9a8}
+
+      /* Steps / status */
+      .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      @media (max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:460px){.steps{grid-template-columns:1fr}}
+      .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+      .step .n{
+        width:32px;height:32px;border-radius:999px;background:var(--green);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:10px;
+      }
+      @media (prefers-color-scheme: dark){.step .n{color:#0d1710}}
+      .step h3{margin:0 0 4px;font-size:16px}
+      .step p{margin:0;color:var(--muted);font-size:14px}
+
+
+      details{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        padding:4px 18px;margin-bottom:10px;
+      }
+      summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:36px}
+      details p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+
+      footer{padding:36px 0 10px;color:var(--muted);font-size:13px}
+      footer .wrap{border-top:1px solid var(--line);padding-top:20px}
+
+      /* Sticky order bar */
+      .bar{
+        position:fixed;left:0;right:0;bottom:0;z-index:20;
+        background:var(--surface);border-top:1px solid var(--line);
+        box-shadow:0 -8px 28px rgba(0,0,0,.10);
+        padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      }
+      .bar .inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px}
+      .bar .total{flex:1;min-width:0}
+      .bar .total small{display:block;color:var(--muted);font-size:12.5px}
+      .bar .total b{font-size:19px;color:var(--green-deep);white-space:nowrap}
+      .bar button{
+        background:var(--green);color:#fff;border:none;border-radius:12px;
+        padding:13px 20px;font-weight:900;min-height:50px;
+      }
+      @media (prefers-color-scheme: dark){.bar button{color:#0d1710}}
+      @media (max-width:480px){
+        .bar{padding-left:14px;padding-right:14px}
+        .bar .inner{gap:10px}
+        .bar .total b{font-size:16px}
+        .bar button{padding:12px 14px;font-size:14.5px}
+      }
+      .bar button:disabled{opacity:.45;cursor:not-allowed}
+      .toast{
+        position:fixed;left:50%;transform:translateX(-50%) translateY(16px);
+        bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:var(--green-deep);color:#fff;padding:12px 20px;border-radius:999px;
+        font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:30;
+        max-width:calc(100vw - 32px);text-align:center;
+      }
+      @media (prefers-color-scheme: dark){.toast{background:#dcefe0;color:#123d21}}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      /* Order board */
+      .board{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+      @media (max-width:820px){.board{grid-template-columns:1fr}}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+      .panel h3{margin:0 0 4px;font-size:19px;color:var(--green-deep)}
+      .panel .hint{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+      .field label .req{color:var(--accent);font-weight:900}
+      .field input,.field textarea{
+        width:100%;font:inherit;color:var(--ink);background:var(--bg);
+        border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;
+      }
+      .field textarea{min-height:76px;resize:vertical}
+      .field input:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+      .form-error{display:none;background:#fdeeda;color:#9a5a08;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+      @media (prefers-color-scheme: dark){.form-error{background:#3d2c12;color:#f2b56b}}
+      .form-error.show{display:block}
+      .privacy{font-size:13px;color:var(--muted);margin:14px 0 0}
+      .privacy b{color:var(--green-deep)}
+      .privacy-box{
+        margin-top:16px;background:var(--chip);border:1px solid var(--line);
+        border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted);
+      }
+      .privacy-box h4{margin:0 0 8px;font-size:14px;color:var(--green-deep)}
+      .privacy-box ul{margin:0;padding-left:18px;display:grid;gap:4px}
+      .privacy-box b{color:var(--ink)}
+      .mask-note{
+        margin:22px 0 0;background:var(--surface2);border:1px solid var(--line);
+        border-radius:14px;padding:13px 18px;font-size:14px;
+      }
+      .mask-note b{color:var(--green-deep)}
+      .admin-bar{
+        margin:22px 0 0;background:var(--surface);border:1px solid var(--line);
+        border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;
+        align-items:center;gap:10px 14px;font-size:14px;box-shadow:var(--shadow);
+      }
+      .admin-bar .admin-title{font-weight:900;color:var(--green-deep)}
+      .admin-bar .admin-desc{color:var(--muted);flex:1;min-width:200px}
+      .admin-bar .admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+      .admin-btn{
+        border:1.5px solid var(--green);background:transparent;color:var(--green-deep);
+        border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;min-height:40px;
+      }
+      .admin-btn.solid{background:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){.admin-btn.solid{color:#0d1710}}
+      .admin-badge{font-size:12.5px;font-weight:900;padding:4px 12px;border-radius:999px;background:#dcefe0;color:#175c2e}
+      @media (prefers-color-scheme: dark){.admin-badge{background:#1d3a26;color:#8fd6a2}}
+      .flow .step-btn:disabled{opacity:.55;cursor:not-allowed}
+      .copy-mask{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+      .copy-mask .label{font-weight:700;font-size:14px;margin:0 0 8px}
+      .seg{display:flex;gap:8px}
+      .seg button{
+        flex:1;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:12px;padding:10px;min-height:44px;font-weight:700;
+      }
+      .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#0d1710}}
+      .submit-btn{
+        width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;
+        padding:14px 20px;font-weight:900;min-height:52px;font-size:16px;
+      }
+      @media (prefers-color-scheme: dark){.submit-btn{color:#0d1710}}
+      .submit-btn:disabled{opacity:.45;cursor:not-allowed}
+      .sel-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .sel-list li{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+      .sel-list li:last-child{border-bottom:none;padding-bottom:0}
+      .sel-list .amt2{font-weight:700;white-space:nowrap;text-align:right}
+      .sel-empty{color:var(--muted);font-size:14.5px;margin:0}
+      .sum-rows{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:14.5px}
+      .sum-rows .r{display:flex;justify-content:space-between;gap:14px}
+      .sum-rows .r.grand{font-weight:900;font-size:17px;color:var(--green-deep)}
+      .sum-rows .r .v{text-align:right;white-space:nowrap}
+      .heavy{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+      .filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+      .filter{
+        border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;min-height:40px;
+      }
+      .filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){.filter[aria-pressed="true"]{color:#0d1710}}
+      .orders{display:grid;gap:14px}
+      .order{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+      .order-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+      .order-head .who{font-weight:900;font-size:17px}
+      .order-head .when{color:var(--muted);font-size:13px}
+      .status-badge{font-size:12.5px;font-weight:900;padding:4px 12px;border-radius:999px;background:#dcefe0;color:#175c2e}
+      .status-badge[data-status="취소"]{background:#f6dddd;color:#8c2b2b}
+      .status-badge[data-status="배송완료"]{background:#dbeaf6;color:#1d5a85}
+      .status-badge[data-status="발송"]{background:#e6def6;color:#4b3485}
+      @media (prefers-color-scheme: dark){
+        .status-badge{background:#1d3a26;color:#8fd6a2}
+        .status-badge[data-status="취소"]{background:#3d1d1d;color:#f0a3a3}
+        .status-badge[data-status="배송완료"]{background:#17303f;color:#8fc6e8}
+        .status-badge[data-status="발송"]{background:#2a2145;color:#c0aef0}
+      }
+      .order-items{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14.5px}
+      .order-items li{display:flex;justify-content:space-between;gap:14px}
+      .order-items .amt2{white-space:nowrap;color:var(--muted)}
+      .order-meta{margin:12px 0 0;color:var(--muted);font-size:13.5px;display:grid;gap:2px;word-break:break-all}
+      .order-total{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px;display:grid;gap:4px}
+      .order-total .r{display:flex;justify-content:space-between;gap:14px}
+      .order-total .r.grand{font-weight:900;font-size:16.5px;color:var(--green-deep)}
+      .order-total .r .v{text-align:right;white-space:nowrap}
+      .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+      .flow .step-btn{
+        border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;min-height:38px;
+      }
+      .flow .step-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){.flow .step-btn[aria-pressed="true"]{color:#0d1710}}
+      .flow .arrow{color:var(--muted);font-size:13px}
+      .flow .spacer{flex:1}
+      .del-btn{
+        border:1.5px solid var(--line);background:transparent;color:#b03a3a;
+        border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;min-height:38px;
+      }
+      .del-btn.confirm{background:#b03a3a;border-color:#b03a3a;color:#fff}
+      @media (prefers-color-scheme: dark){.del-btn{color:#f0a3a3}.del-btn.confirm{color:#fff}}
+      .orders-empty{
+        background:var(--surface);border:1px dashed var(--line);border-radius:18px;
+        padding:34px 20px;text-align:center;color:var(--muted);font-size:15px;
+      }
+      .orders-empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+      .edit-btn{
+        border:1.5px solid var(--green);background:transparent;color:var(--green-deep);
+        border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;min-height:38px;
+      }
+      .field .help{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+      .modal-overlay{
+        position:fixed;inset:0;z-index:40;background:rgba(10,25,14,.55);
+        display:flex;align-items:flex-end;justify-content:center;padding:16px;
+        padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      }
+      @media (min-width:640px){.modal-overlay{align-items:center}}
+      .modal-overlay[hidden]{display:none}
+      .modal{
+        background:var(--surface);color:var(--ink);border-radius:20px;width:100%;max-width:520px;
+        max-height:calc(100vh - 48px);overflow-y:auto;padding:24px;box-shadow:var(--shadow);
+      }
+      .modal h3{margin:0 0 6px;font-size:20px;color:var(--green-deep)}
+      .modal .hint{margin:0 0 18px;color:var(--muted);font-size:14px}
+      .modal-actions{display:flex;gap:10px;margin-top:18px}
+      .modal-actions button{flex:1;border-radius:12px;padding:13px 16px;font-weight:900;min-height:50px}
+      .btn-cancel{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+      .btn-ok{border:none;background:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){.btn-ok{color:#0d1710}}
+      .btn-ok.danger{background:#b03a3a;color:#fff}
+      .edit-items{display:grid;gap:10px;margin-bottom:14px}
+      .edit-item{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14.5px}
+      .edit-item input{
+        width:88px;flex:none;font:inherit;color:var(--ink);background:var(--bg);
+        border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;text-align:center;
+      }
+      .edit-item input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+
+      /* Welcome popup */
+      .welcome-overlay{z-index:50}
+      .welcome-modal{position:relative}
+      .welcome-close-x{
+        position:absolute;top:14px;right:14px;width:40px;height:40px;border:none;
+        border-radius:999px;background:var(--chip);color:var(--ink);font-size:18px;font-weight:900;
+      }
+      .welcome-badge{
+        display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:12px;
+        background:var(--surface2);color:var(--green-deep);font-size:12.5px;font-weight:900;
+      }
+      .welcome-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+      .welcome-steps li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+      .welcome-steps .n{
+        flex:none;width:28px;height:28px;border-radius:999px;background:var(--green);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-top:1px;
+      }
+      @media (prefers-color-scheme: dark){.welcome-steps .n{color:#0d1710}}
+      .welcome-steps b{display:block}
+      .welcome-steps span{color:var(--muted)}
+      .welcome-note{
+        margin-top:18px;background:var(--surface2);border:1px solid var(--line);
+        border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:8px;
+      }
+      .welcome-note p{margin:0}
+      .welcome-note b{color:var(--green-deep)}
+      .welcome-check{
+        display:flex;align-items:center;gap:10px;margin-top:18px;
+        font-size:14px;font-weight:700;cursor:pointer;min-height:40px;
+      }
+      .welcome-check input{width:20px;height:20px;accent-color:var(--green);flex:none}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .toast{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">오픈 준비 중 · 가격표 공개</span>
+          <h1>신선함을 골라,<br />당신의 식탁으로 — 하늘농사</h1>
+          <p class="lead">가족의 밥상을 떠올리며 배추·무·갓·아욱부터 깻잎·상추, 말린 구기자까지 하나하나 선별해 보내드립니다. 오늘 한 끼가 더 맛있고 건강하기를 바라는 마음으로, 하늘농사가 정성을 담아 준비하겠습니다.</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="#prices">상품 가격 보기</a>
+            <a class="btn btn-ghost" href="#order">실제 주문 방법 보기</a>
+          </div>
+          <p class="meta">가격 기준일 2026-12-20 · KAMIS·가락시장 시세(2026-12-18~20 조회) 참고 · 시세에 따라 변동될 수 있습니다</p>
+        </div>
+        <div class="share-card" aria-label="홈페이지 공유">
+          <p class="share-title">홈페이지 공유하기</p>
+          <img src="assets/qr-share.png" alt="하늘농사 홈페이지 공유 링크 QR코드" width="184" height="184" />
+          <p class="share-desc">휴대폰 카메라로 QR코드를 스캔하면 이 홈페이지가 열립니다.</p>
+          <p class="share-url" id="share-url">https://schjym.github.io/haneul-nongsa/</p>
+          <button type="button" class="share-copy" id="share-copy-btn">공유 링크 복사</button>
+          <a class="share-dl" href="assets/qr-share.png" download="하늘농사-홈페이지-QR코드.png">QR코드 이미지 다운로드</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="prices">
+        <h2>상품 가격표</h2>
+        <p class="sub">규격을 고르고 수량을 정하면 예상 금액이 계산됩니다. 배송비는 3만 원 이상 무료, 3만 원 미만 3,500원(단, 20kg 무 등 중량물은 별도 협의)이며 주문 확정 시 함께 안내합니다.</p>
+
+        <div class="grid" id="grid">
+          <article class="card" data-name="배추">
+            <img src="assets/cabbage.jpg" alt="신선한 배추" />
+            <div class="body">
+              <h3>배추</h3>
+              <p class="desc">속이 꽉 차고 아삭한 식감, 김치·국거리로 좋은 신선한 배추</p>
+              <div class="opts" role="group" aria-label="배추 규격">
+                <button class="opt" data-unit="1포기" data-lo="3000" data-hi="3800" aria-pressed="true">1포기<b>3,000~3,800원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="배추 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="배추 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="무">
+            <img src="assets/radish.jpg" alt="신선한 무" />
+            <div class="body">
+              <h3>무</h3>
+              <p class="desc">단단하고 시원한 단맛이 살아 있는, 선별해 보내드리는 무</p>
+              <div class="opts" role="group" aria-label="무 규격">
+                <button class="opt" data-unit="1개" data-lo="1600" data-hi="2000" aria-pressed="true">1개<b>1,600~2,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="무 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="무 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="갓">
+            <img src="assets/mustard.jpg" alt="신선한 갓" />
+            <div class="body">
+              <h3>갓</h3>
+              <p class="desc">알싸한 향과 아삭함이 돋보이는 갓김치·겉절이용 갓</p>
+              <p class="spec">품종 · 돌산갓 여부는 확정 후 안내합니다</p>
+              <div class="opts" role="group" aria-label="갓 규격">
+                <button class="opt" data-unit="1단" data-lo="2000" data-hi="2500" aria-pressed="false">1단<b>2,000~2,500원</b></button>
+                <button class="opt" data-unit="1kg" data-lo="5000" data-hi="6000" aria-pressed="true">1kg<b>5,000~6,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="갓 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="갓 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="아욱">
+            <img src="assets/mallow.jpg" alt="신선한 아욱" />
+            <div class="body">
+              <h3>아욱</h3>
+              <p class="desc">부드럽고 구수해 된장국에 잘 어울리는 신선한 아욱</p>
+              <div class="opts" role="group" aria-label="아욱 규격">
+                <button class="opt" data-unit="1단" data-lo="3000" data-hi="3500" aria-pressed="false">1단<b>3,000~3,500원</b></button>
+                <button class="opt" data-unit="1kg" data-lo="8500" data-hi="10000" aria-pressed="true">1kg<b>8,500~10,000원</b></button>
+                <button class="opt" data-unit="4kg" data-lo="15000" data-hi="18000" aria-pressed="false">4kg<b>15,000~18,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="아욱 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="아욱 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="말린 구기자(상 등급)">
+            <img src="assets/goji.jpg" alt="말린 구기자" />
+            <div class="body">
+              <h3>말린 구기자</h3>
+              <p class="desc">차·요리·달임용으로 꼼꼼히 선별한 말린 구기자</p>
+              <p class="spec">등급 · 상 등급 기준 가격입니다</p>
+              <div class="opts" role="group" aria-label="말린 구기자 규격">
+                <button class="opt" data-unit="300g" data-lo="28000" data-hi="32000" aria-pressed="false">300g<b>28,000~32,000원</b></button>
+                <button class="opt" data-unit="500g" data-lo="42000" data-hi="48000" aria-pressed="false">500g<b>42,000~48,000원</b></button>
+                <button class="opt" data-unit="1kg" data-lo="75000" data-hi="85000" aria-pressed="true">1kg<b>75,000~85,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="말린 구기자 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="말린 구기자 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="깻잎">
+            <img src="assets/perilla.jpg" alt="신선한 깻잎" />
+            <div class="body">
+              <h3>깻잎</h3>
+              <p class="desc">향이 진하고 싱싱한 쌈·장아찌·무침용 깻잎</p>
+              <div class="opts" role="group" aria-label="깻잎 규격">
+                <button class="opt" data-unit="100g" data-lo="2000" data-hi="2300" aria-pressed="false">100g<b>2,000~2,300원</b></button>
+                <button class="opt" data-unit="500g" data-lo="9000" data-hi="10000" aria-pressed="false">500g<b>9,000~10,000원</b></button>
+                <button class="opt" data-unit="1kg" data-lo="18000" data-hi="21000" aria-pressed="true">1kg<b>18,000~21,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="깻잎 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="깻잎 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-name="상추">
+            <img src="assets/lettuce.jpg" alt="신선한 상추" />
+            <div class="body">
+              <h3>상추</h3>
+              <p class="desc">아삭함을 살려 선별한 쌈용 상추</p>
+              <p class="spec">품종 · 적상추/청상추 구분은 확정 후 안내합니다</p>
+              <div class="opts" role="group" aria-label="상추 규격">
+                <button class="opt" data-unit="200g" data-lo="2300" data-hi="2800" aria-pressed="false">200g<b>2,300~2,800원</b></button>
+                <button class="opt" data-unit="500g" data-lo="5500" data-hi="6000" aria-pressed="false">500g<b>5,500~6,000원</b></button>
+                <button class="opt" data-unit="1kg" data-lo="12000" data-hi="14000" aria-pressed="true">1kg<b>12,000~14,000원</b></button>
+              </div>
+              <div class="row">
+                <span class="qty">
+                  <button data-act="minus" aria-label="상추 수량 줄이기">−</button>
+                  <output>0</output>
+                  <button data-act="plus" aria-label="상추 수량 늘리기">+</button>
+                </span>
+                <span class="line-total"><small>예상 금액</small><span class="amt">0원</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="note">
+          <b>가격·배송 안내</b> — 위 가격은 2026-12-20 기준 제안가입니다. 채소 시세는 매일 바뀌므로 실제 주문 가격은 문의 시점에 확인해 확정하며, 확정 전에는 결제가 진행되지 않습니다. 배송비는 3만 원 이상 무료, 3만 원 미만 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의).
+        </div>
+      </section>
+
+      <section id="order-board">
+        <h2>주문판</h2>
+        <p class="sub">위 가격표에서 상품·규격·수량을 고른 뒤 주문서를 작성하면 이 기기의 주문 목록에 추가됩니다. 개인정보 보호를 위해 일반 화면의 주문 목록에서는 이름·연락처·주소를 항상 마스킹해 표시하며, 전체 정보 확인과 진행상태 변경·삭제는 관리자 로그인 후에만 가능합니다.</p>
+
+        <div class="order-main" role="note" aria-label="실제 주문 방법">
+          <h3>실제 주문은 문자·카카오톡·전화로 보내 주세요</h3>
+          <p>주문판에 등록한 내용은 <b>이 브라우저에만 저장되고 하늘농사로 자동 전송되지 않습니다.</b> 주문판 등록만으로는 주문이 완료되지 않으니, 아래 순서로 꼭 보내 주세요.</p>
+          <ol>
+            <li>가격표에서 상품·규격·수량을 고릅니다.</li>
+            <li>화면 아래 <b>‘주문 문의 문구 복사’</b> 버튼을 누릅니다.</li>
+            <li>복사한 문구를 <b>문자나 카카오톡으로 보내거나, 전화로 알려 주세요.</b> 그때 당일 가격·재고를 확인해 최종 금액을 안내드립니다.</li>
+          </ol>
+        </div>
+
+        <div class="board">
+          <form class="panel" id="order-form" novalidate>
+            <h3>주문서 작성</h3>
+            <p class="hint">표시(<span aria-hidden="true">*</span>) 항목은 필수입니다.</p>
+            <div class="form-error" id="form-error" role="alert"></div>
+            <div class="field">
+              <label for="f-name">이름 <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="주문자 이름" />
+            </div>
+            <div class="field">
+              <label for="f-phone">연락처 <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" />
+            </div>
+            <div class="field">
+              <label for="f-address">주소 <span class="req">*</span></label>
+              <input id="f-address" name="address" type="text" autocomplete="street-address" placeholder="배송받을 주소" />
+            </div>
+            <div class="field">
+              <label for="f-memo">요청사항</label>
+              <textarea id="f-memo" name="memo" placeholder="배송·포장 요청이 있으면 적어 주세요"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-password">주문 비밀번호 <span class="req">*</span></label>
+              <input id="f-password" name="password" type="password" autocomplete="new-password" minlength="4" placeholder="4자리 이상" />
+              <p class="help">주문 내용을 수정·취소할 때 필요합니다. 비밀번호는 평문으로 저장되지 않고 해시로만 저장됩니다. 잊어버리면 관리자에게 문의해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="f-password2">주문 비밀번호 확인 <span class="req">*</span></label>
+              <input id="f-password2" name="password2" type="password" autocomplete="new-password" minlength="4" placeholder="비밀번호를 한 번 더 입력" />
+            </div>
+            <button class="submit-btn" id="add-order-btn" type="submit" disabled>이 기기의 주문 목록에 추가</button>
+            <div class="privacy-box">
+              <h4>개인정보 수집·이용 안내</h4>
+              <ul>
+                <li><b>수집 항목</b> — 이름, 연락처, 주소, 요청사항, 주문 비밀번호(평문이 아닌 해시로 저장)</li>
+                <li><b>수집·이용 목적</b> — 주문 문의 문구 작성, 본인 확인 후 이 기기의 주문 기록 수정·취소</li>
+                <li><b>저장 위치·보유 기간</b> — 외부 서버나 하늘농사로 전송되지 않고 이 브라우저에만 저장됩니다. 실제 주문은 복사한 주문 문의 문구를 문자·카카오톡·전화로 보내야 접수됩니다. 주문을 삭제하거나 브라우저 데이터를 지우면 함께 삭제되며, 다른 기기·브라우저에서는 보이지 않습니다.</li>
+                <li><b>표시 방식</b> — 주문 목록에서는 이름(예: 홍*동)·연락처(예: 010-****-1234)·주소(시·군·구까지만)를 마스킹해 표시하고, 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 보여드립니다. 관리자 비밀번호도 해시로만 저장되며, 관리자 로그인은 10분간 활동이 없으면 자동으로 로그아웃됩니다.</li>
+                <li><b>동의 거부 안내</b> — 위 항목 입력을 거부하면 주문 등록은 할 수 없지만, 상품 가격 조회와 주문 문의 문구 복사는 그대로 이용할 수 있습니다. 공용 기기에서는 사용 후 주문을 삭제해 주세요.</li>
+              </ul>
+            </div>
+          </form>
+
+          <div class="panel" aria-live="polite">
+            <h3>선택한 상품</h3>
+            <p class="hint">가격표에서 고른 상품이 여기에 모입니다.</p>
+            <p class="sel-empty" id="sel-empty">아직 선택한 상품이 없습니다. 위 가격표에서 수량을 정해 주세요.</p>
+            <ul class="sel-list" id="sel-list"></ul>
+            <div class="sum-rows" id="sel-sum" hidden>
+              <div class="r"><span>상품 예상 금액</span><span class="v" id="sum-goods">0원</span></div>
+              <div class="r"><span>배송비</span><span class="v" id="sum-shipping">-</span></div>
+              <div class="r grand"><span>합계 예상</span><span class="v" id="sum-total">0원</span></div>
+            </div>
+            <p class="heavy">배송비는 상품 금액 3만 원 이상 무료, 3만 원 미만 3,500원입니다. 단, 20kg 무 등 중량물은 별도 협의합니다. 최종 가격은 당일 시세 확인 후 확정됩니다.</p>
+            <div class="copy-mask">
+              <p class="label" id="copy-mask-label">주문 문의 문구 복사 시 개인정보 표시</p>
+              <div class="seg" role="group" aria-labelledby="copy-mask-label">
+                <button type="button" data-copy-mask="on" aria-pressed="true">마스킹 적용</button>
+                <button type="button" data-copy-mask="off" aria-pressed="false">전체 정보 표시</button>
+              </div>
+              <p class="heavy" id="copy-mask-note">주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 실제 주문을 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-bar" id="admin-bar" aria-live="polite"></div>
+        <p class="mask-note" id="mask-note"><b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.</p>
+        <div class="filters" id="filters" role="group" aria-label="진행상태 필터"></div>
+        <div class="orders" id="orders"></div>
+      </section>
+
+      <section id="order">
+        <h2>주문 방법</h2>
+        <p class="sub">실제 주문 접수는 주문 문의 문구를 복사해 문자·카카오톡·전화로 보내는 방식입니다. 주문판은 이 기기에 주문 내용을 기록해 두는 보조 기능입니다.</p>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>상품·수량 선택</h3><p>위 가격표에서 규격과 수량을 고릅니다. 예상 금액과 배송비가 계산됩니다.</p></div>
+          <div class="step"><div class="n">2</div><h3>주문 문의 문구 복사</h3><p>화면 아래 ‘주문 문의 문구 복사’ 버튼을 누릅니다. 이름·연락처·주소를 함께 보내려면 주문서에 입력한 뒤 ‘전체 정보 표시’를 선택해 주세요.</p></div>
+          <div class="step"><div class="n">3</div><h3>문자·카카오톡·전화로 주문</h3><p>복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주세요. 이 단계까지 마쳐야 실제 주문이 접수됩니다.</p></div>
+          <div class="step"><div class="n">4</div><h3>가격·재고 확인</h3><p>당일 시세와 재고를 확인해 최종 가격을 안내합니다. 배송비는 3만 원 이상 무료, 미만 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의).</p></div>
+        </div>
+        <div class="note"><b>주문판 안내</b> — 주문판에 추가한 기록은 이 브라우저에만 저장되며 하늘농사로 전송되지 않습니다. 주문 내용을 바꾸거나 취소하려면 문자·카카오톡·전화로 알려 주세요.</div>
+      </section>
+
+
+      <section>
+        <h2>자주 묻는 질문</h2>
+        <p class="sub">가격과 주문에 대해 먼저 알려드립니다.</p>
+        <details>
+          <summary>가격이 범위로 표시되는 이유는 무엇인가요?</summary>
+          <p>채소는 산지·도매 시세가 매일 변동합니다. 그래서 기준일 시세로 범위를 안내하고, 주문 문의 시점에 당일 가격으로 확정해 알려드립니다.</p>
+        </details>
+        <details>
+          <summary>배송비는 얼마인가요?</summary>
+          <p>상품 금액 3만 원 이상은 무료, 3만 원 미만은 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의). 주문 확정 전에 상품 금액과 배송비를 합한 최종 금액을 먼저 알려드리며, 동의 후에만 결제가 진행됩니다. 발송 요일 등 출고 일정은 확정 후 안내합니다.</p>
+        </details>
+        <details>
+          <summary>7개 품목 모두 주문할 수 있나요?</summary>
+          <p>배추·무·갓·아욱·말린 구기자·깻잎·상추 7개 품목을 준비하고 있습니다. 정식 오픈 전이라 품목별 재고는 주문 문의 시점에 확인해 안내합니다.</p>
+        </details>
+        <details>
+          <summary>주문과 결제는 어떻게 하나요?</summary>
+          <p>가격표에서 상품·규격·수량을 고른 뒤 화면 아래 ‘주문 문의 문구 복사’ 버튼을 눌러, 복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주세요. 주문판에 추가한 기록은 이 브라우저에만 저장되고 하늘농사로 자동 전송되지 않으므로, 주문판 등록만으로는 주문이 접수되지 않습니다. 결제 방법과 출고 일정은 주문 확인 시 함께 안내합니다.</p>
+        </details>
+        <details>
+          <summary>주문한 내용을 수정하거나 취소할 수 있나요?</summary>
+          <p>이 기기의 주문판 기록은 주문할 때 등록한 비밀번호를 입력해 수정하거나 취소할 수 있습니다. 다만 실제 주문 변경·취소는 문자·카카오톡·전화로 알려 주셔야 반영됩니다. 발송이 시작된 뒤에는 변경이 어려울 수 있으니 그 전에 연락해 주세요.</p>
+        </details>
+        <details>
+          <summary>개인정보는 어떻게 표시·보호되나요?</summary>
+          <p>주문 목록에서는 이름은 가운데를(예: 홍*동), 연락처는 가운데 4자리를(예: 010-****-1234), 주소는 시·군·구까지만 표시하고 상세주소는 마스킹합니다. 전체 정보는 주문할 때 등록한 비밀번호를 확인한 뒤 수정 화면에서, 또는 관리자 로그인 시에만 볼 수 있으며, 주문 상태 변경과 삭제도 관리자 로그인 후에만 가능합니다. 관리자 로그인은 로그아웃 버튼으로 바로 종료할 수 있고, 10분간 활동이 없으면 자동으로 로그아웃됩니다. 주문 문의 문구를 복사할 때도 마스킹 적용 여부를 직접 고를 수 있으며, 기본값은 마스킹 적용입니다. 입력한 정보는 외부로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+        </details>
+        <details>
+          <summary>교환·반품·환불은 어떻게 되나요?</summary>
+          <p>교환·반품·환불 규정은 오픈 전에 확정해 이 페이지에 안내합니다. 수령 후 상품에 문제가 있으면 상태가 보이는 사진과 함께 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>대량 주문도 가능한가요?</summary>
+          <p>식당·단체 등 대량 주문은 규격과 물량에 따라 가격이 달라질 수 있어, 문의 문구에 희망 물량을 적어 주시면 별도로 견적을 확인해 안내합니다.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        하늘농사 · 가격 기준일 2026-12-20 · 시세 출처: KAMIS 농산물유통정보, 가락시장 경락가(2026-12-18~20 조회)<br />
+        표시 가격은 제안가로, 시세 변동에 따라 달라질 수 있습니다. 상품 사진은 품목 이해를 돕기 위한 이미지입니다.
+      </div>
+    </footer>
+
+    <div class="bar">
+      <div class="inner">
+        <div class="total">
+          <small id="bar-label">상품을 선택해 주세요</small>
+          <b id="bar-total">예상 0원</b>
+        </div>
+        <button id="copy-btn" disabled>주문 문의 문구 복사</button>
       </div>
     </div>
-  </section>
+    <div class="toast" id="toast" role="status"></div>
+    <div id="modal-root"></div>
 
-  <section id="products" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>내놓은 것</h2>
-        <p>그해 기른 만큼만 올립니다. 가격과 남은 수량은 전화·문자로 문의해 주세요.</p>
+    <div class="modal-overlay welcome-overlay" id="welcome-overlay" hidden>
+      <div class="modal welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <button type="button" class="welcome-close-x" id="welcome-close-x" aria-label="안내 팝업 닫기">✕</button>
+        <span class="welcome-badge">하늘농사 안내</span>
+        <h3 id="welcome-title">다시 찾아주셔서 감사합니다</h3>
+        <p class="hint">늘 이용해 주시는 고객님을 위해 주문 방법을 간단히 안내드립니다. 처음 오신 분도 아래 순서대로 쉽게 주문하실 수 있습니다.</p>
+        <ol class="welcome-steps">
+          <li><span class="n">1</span><span><b>상품·규격·수량 선택</b><span>가격표에서 원하시는 품목의 규격과 수량을 골라 주세요. 예상 금액이 바로 계산됩니다.</span></span></li>
+          <li><span class="n">2</span><span><b>주문 문의 문구 복사</b><span>화면 아래 ‘주문 문의 문구 복사’ 버튼을 눌러 주세요. 주문판 기록은 이 브라우저에만 저장되고 자동으로 전송되지 않습니다.</span></span></li>
+          <li><span class="n">3</span><span><b>문자·카카오톡·전화로 보내기</b><span>복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주시면, 당일 시세·재고를 확인해 최종 가격을 안내드립니다.</span></span></li>
+        </ol>
+        <div class="welcome-note">
+          <p><b>배송 안내</b> — 상품 금액 3만 원 이상은 무료배송, 3만 원 미만은 배송비 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의).</p>
+          <p><b>주문 수정 안내</b> — 실제 주문 내용을 바꾸거나 취소하시려면 문자·카카오톡·전화로 알려 주세요. 주문판 기록은 이 기기에만 저장됩니다.</p>
+        </div>
+        <label class="welcome-check" for="welcome-hide-check">
+          <input type="checkbox" id="welcome-hide-check" />
+          다시 보지 않기
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ok" id="welcome-close-btn">닫기</button>
+        </div>
       </div>
-      <div id="product-grid" class="product-grid" aria-live="polite">
-        <p class="loading">제품을 불러오는 중입니다…</p>
-      </div>
-      <p id="products-error" class="notice" hidden>
-        제품 목록을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.
-      </p>
     </div>
-  </section>
 
-  <section id="price-table" class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>농산물 가격표</h2>
-        <p>품목과 용량별 가격을 한눈에 보실 수 있습니다. 표시된 가격은 바뀌면 바로 반영됩니다.</p>
-      </div>
-      <div class="price-table-wrap">
-        <table class="price-table">
-          <caption class="sr-only">농산물 품목별 단위·가격·판매 상태</caption>
-          <thead>
-            <tr>
-              <th scope="col">품목</th>
-              <th scope="col" class="col-unit">단위</th>
-              <th scope="col" class="col-price">가격</th>
-              <th scope="col" class="col-status">상태</th>
-            </tr>
-          </thead>
-          <tbody id="price-table-body">
-            <tr><td class="price-table-empty" colspan="4">가격표를 불러오는 중입니다…</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="price-table-notes" class="price-notes" hidden></div>
-    </div>
-  </section>
+    <script>
+      (function(){
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var barLabel = document.getElementById('bar-label');
+        var barTotal = document.getElementById('bar-total');
+        var copyBtn = document.getElementById('copy-btn');
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
 
-  <section id="farm" class="section">
-    <div class="wrap narrow">
-      <div class="section-head">
-        <h2>농장 이야기</h2>
-      </div>
-      <div id="farm-intro" class="prose"></div>
-    </div>
-  </section>
+        function fmt(n){ return n.toLocaleString('ko-KR') + '원'; }
+        function range(lo, hi){ return lo === hi ? fmt(lo) : fmt(lo).replace('원','') + '~' + fmt(hi); }
+        function shipping(lo, hi){
+          if (lo >= 30000) return '배송비 무료 (3만 원 이상)';
+          if (hi < 30000) return '배송비 3,500원 (3만 원 미만)';
+          return '배송비는 확정 금액 기준 (3만 원 이상 무료)';
+        }
 
-  <section id="order" class="section section-alt">
-    <div class="wrap narrow">
-      <div class="section-head">
-        <h2>주문·배송 안내</h2>
-      </div>
-      <ul id="order-guide" class="guide"></ul>
-    </div>
-  </section>
+        /* 개인정보 마스킹: 목록·복사 문구 기본 표시용. 전체 정보는 비밀번호 확인 후 수정 화면에서만 표시 */
+        function maskName(name){
+          var chars = Array.from(String(name == null ? '' : name).trim());
+          if (!chars.length) return '';
+          if (chars.length === 1) return '*';
+          if (chars.length === 2) return chars[0] + '*';
+          return chars[0] + '*'.repeat(chars.length - 2) + chars[chars.length - 1];
+        }
+        function maskPhone(phone){
+          var digits = String(phone == null ? '' : phone).replace(/\D/g, '');
+          if (digits.length === 11) return digits.slice(0, 3) + '-****-' + digits.slice(7);
+          if (digits.length === 10 && digits.slice(0, 2) === '02') return '02-****-' + digits.slice(6);
+          if (digits.length === 10) return digits.slice(0, 3) + '-***-' + digits.slice(6);
+          if (digits.length === 9 && digits.slice(0, 2) === '02') return '02-***-' + digits.slice(5);
+          if (digits.length > 4) return '****-' + digits.slice(-4);
+          return digits ? '****' : '';
+        }
+        function maskAddress(address){
+          var tokens = String(address == null ? '' : address).trim().split(/\s+/)
+            .map(function(t){ return t.replace(/,$/, ''); })
+            .filter(function(t){ return t.length > 0; });
+          var hadPostcode = false;
+          if (tokens.length && /^\(?\d{5}\)?$/.test(tokens[0])){
+            tokens.shift();
+            hadPostcode = true;
+          }
+          if (!tokens.length) return '';
+          var limit = Math.min(tokens.length, 4);
+          var keep = -1, i;
+          for (i = 0; i < limit; i++){ if (/구$/.test(tokens[i])) keep = i; }
+          if (keep < 0) for (i = 0; i < limit; i++){ if (/(시|군)$/.test(tokens[i])) keep = i; }
+          if (keep < 0) for (i = 0; i < limit; i++){ if (/도$/.test(tokens[i])) keep = i; }
+          if (keep < 0) return '***';
+          var shown = tokens.slice(0, keep + 1).join(' ');
+          if (hadPostcode || keep < tokens.length - 1) shown += ' ***';
+          return shown;
+        }
 
-  <section id="contact" class="section section-contact">
-    <div class="wrap narrow">
-      <div class="section-head">
-        <h2>문의</h2>
-        <p>궁금한 점은 편하게 연락 주세요. 전화를 못 받으면 문자로 남겨 주시면 다시 연락드립니다.</p>
-      </div>
-      <div id="contact-actions" class="contact-actions"></div>
-      <p id="contact-empty" class="notice" hidden>연락처를 준비하고 있습니다. 조금만 기다려 주세요.</p>
-    </div>
-  </section>
+        function state(card){
+          var opt = card.querySelector('.opt[aria-pressed="true"]');
+          var qty = parseInt(card.querySelector('output').textContent, 10) || 0;
+          return {
+            name: card.getAttribute('data-name'),
+            unit: opt.getAttribute('data-unit'),
+            lo: parseInt(opt.getAttribute('data-lo'), 10),
+            hi: parseInt(opt.getAttribute('data-hi'), 10),
+            qty: qty
+          };
+        }
 
-</main>
+        function shippingFee(lo, hi){
+          if (lo >= 30000) return 0;
+          if (hi < 30000) return 3500;
+          return null; // 확정 금액이 3만 원을 넘는지로 결정
+        }
+        function totalsText(lo, hi){
+          var fee = shippingFee(lo, hi);
+          return {
+            goods: range(lo, hi),
+            shipping: fee === null ? '확정 금액 기준 (3만 원 이상 무료)' : (fee === 0 ? '무료 (3만 원 이상)' : fmt(fee) + ' (3만 원 미만)'),
+            total: fee === null ? range(lo, hi) + ' + 배송비' : range(lo + fee, hi + fee)
+          };
+        }
+        function selectedItems(){
+          var items = [];
+          cards.forEach(function(card){
+            var s = state(card);
+            if (s.qty) items.push(s);
+          });
+          return items;
+        }
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="footer-brand" data-site="brand">하늘농사</p>
-    <dl id="biz-info" class="biz-info" hidden></dl>
-    <p class="copyright">© <span id="year">2026</span> 하늘농사</p>
-    <p class="footer-admin"><a href="admin.html">관리자</a></p>
-  </div>
-</footer>
+        var selEmpty = document.getElementById('sel-empty');
+        var selList = document.getElementById('sel-list');
+        var selSum = document.getElementById('sel-sum');
+        var addBtn = document.getElementById('add-order-btn');
 
-<noscript>
-  <div class="wrap"><p class="notice">이 화면은 자바스크립트가 켜져 있어야 제품 목록이 보입니다. 전화·문자로 문의해 주세요.</p></div>
-</noscript>
+        function renderSelection(items, lo, hi){
+          selList.innerHTML = '';
+          items.forEach(function(s){
+            var li = document.createElement('li');
+            var left = document.createElement('span');
+            left.textContent = s.name + ' ' + s.unit + ' × ' + s.qty + '개';
+            var right = document.createElement('span');
+            right.className = 'amt2';
+            right.textContent = range(s.lo * s.qty, s.hi * s.qty);
+            li.appendChild(left); li.appendChild(right);
+            selList.appendChild(li);
+          });
+          selEmpty.hidden = items.length > 0;
+          selSum.hidden = !items.length;
+          addBtn.disabled = !items.length;
+          if (items.length){
+            var t = totalsText(lo, hi);
+            document.getElementById('sum-goods').textContent = t.goods;
+            document.getElementById('sum-shipping').textContent = t.shipping;
+            document.getElementById('sum-total').textContent = t.total;
+          }
+        }
 
-<script src="js/app.js?v=20261211"></script>
-</body>
+        function render(){
+          var lo = 0, hi = 0, kinds = 0, pieces = 0;
+          cards.forEach(function(card){
+            var s = state(card);
+            card.querySelector('.amt').textContent = s.qty ? range(s.lo * s.qty, s.hi * s.qty) : '0원';
+            if (s.qty){ lo += s.lo * s.qty; hi += s.hi * s.qty; kinds++; pieces += s.qty; }
+          });
+          barLabel.textContent = kinds ? (kinds + '개 품목 · 총 ' + pieces + '개 · ' + shipping(lo, hi)) : '상품을 선택해 주세요';
+          barTotal.textContent = '예상 ' + (lo ? range(lo, hi) : '0원');
+          copyBtn.disabled = !kinds;
+          renderSelection(selectedItems(), lo, hi);
+        }
+
+        cards.forEach(function(card){
+          card.querySelectorAll('.opt').forEach(function(opt){
+            opt.addEventListener('click', function(){
+              card.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', 'false'); });
+              opt.setAttribute('aria-pressed', 'true');
+              render();
+            });
+          });
+          var out = card.querySelector('output');
+          card.querySelectorAll('.qty button').forEach(function(btn){
+            btn.addEventListener('click', function(){
+              var q = parseInt(out.textContent, 10) || 0;
+              q += btn.getAttribute('data-act') === 'plus' ? 1 : -1;
+              out.textContent = Math.max(0, Math.min(999, q));
+              render();
+            });
+          });
+        });
+
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+        }
+
+        /* 홈페이지 공유 링크 복사 */
+        var shareCopyBtn = document.getElementById('share-copy-btn');
+        if (shareCopyBtn){
+          shareCopyBtn.addEventListener('click', function(){
+            var url = document.getElementById('share-url').textContent.trim();
+            function done(){
+              shareCopyBtn.textContent = '링크가 복사됐습니다';
+              showToast('공유 링크가 복사됐습니다. 문자·카카오톡 등에 붙여넣어 보내세요.');
+              setTimeout(function(){ shareCopyBtn.textContent = '공유 링크 복사'; }, 2600);
+            }
+            function fail(){
+              var ta = document.createElement('textarea');
+              ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); done(); }
+              catch(e){ showToast('복사에 실패했습니다. 위 링크를 길게 눌러 복사해 주세요.'); }
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText){
+              navigator.clipboard.writeText(url).then(done, fail);
+            } else { fail(); }
+          });
+        }
+
+        /* 첫 방문 안내 팝업: '다시 보지 않기' 선택 시 이 브라우저에서 이후 숨김 */
+        var WELCOME_KEY = 'haneulnongsa-welcome-hide-v1';
+        var welcomeOverlay = document.getElementById('welcome-overlay');
+        var welcomeHideCheck = document.getElementById('welcome-hide-check');
+        function closeWelcome(){
+          if (welcomeHideCheck && welcomeHideCheck.checked){
+            try { window.localStorage.setItem(WELCOME_KEY, '1'); } catch(e){}
+          }
+          welcomeOverlay.hidden = true;
+        }
+        var welcomeHidden = false;
+        try { welcomeHidden = window.localStorage.getItem(WELCOME_KEY) === '1'; } catch(e){}
+        if (!welcomeHidden){
+          welcomeOverlay.hidden = false;
+          document.getElementById('welcome-close-btn').focus();
+        }
+        document.getElementById('welcome-close-btn').addEventListener('click', closeWelcome);
+        document.getElementById('welcome-close-x').addEventListener('click', closeWelcome);
+        welcomeOverlay.addEventListener('click', function(e){
+          if (e.target === welcomeOverlay) closeWelcome();
+        });
+        document.addEventListener('keydown', function(e){
+          if (e.key === 'Escape' && !welcomeOverlay.hidden) closeWelcome();
+        });
+
+        /* 주문 문의 문구 복사 시 개인정보 마스킹 여부 선택 (기본: 마스킹 적용) */
+        var copyMask = true;
+        var copyMaskNote = document.getElementById('copy-mask-note');
+        document.querySelectorAll('[data-copy-mask]').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            copyMask = btn.getAttribute('data-copy-mask') === 'on';
+            document.querySelectorAll('[data-copy-mask]').forEach(function(b){
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            copyMaskNote.textContent = copyMask
+              ? '주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 실제 주문을 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.'
+              : '주문서에 입력한 이름·연락처·주소 전체가 문구에 포함됩니다. 다른 사람에게 공유하기 전 꼭 확인해 주세요.';
+          });
+        });
+
+        copyBtn.addEventListener('click', function(){
+          var lines = ['[하늘농사 주문 문의]'];
+          var lo = 0, hi = 0;
+          cards.forEach(function(card){
+            var s = state(card);
+            if (!s.qty) return;
+            lines.push('- ' + s.name + ' ' + s.unit + ' × ' + s.qty + '개 (' + range(s.lo * s.qty, s.hi * s.qty) + ')');
+            lo += s.lo * s.qty; hi += s.hi * s.qty;
+          });
+          lines.push('예상 금액: ' + range(lo, hi) + ' (2026-12-20 기준 제안가)');
+          lines.push(shipping(lo, hi) + ' (단, 20kg 무 등 중량물은 별도 협의)');
+          var pName = document.getElementById('f-name').value.trim();
+          var pPhone = document.getElementById('f-phone').value.trim();
+          var pAddress = document.getElementById('f-address').value.trim();
+          var pMemo = document.getElementById('f-memo').value.trim();
+          var hasPersonal = !!(pName || pPhone || pAddress || pMemo);
+          if (hasPersonal){
+            if (pName) lines.push('이름: ' + (copyMask ? maskName(pName) : pName));
+            if (pPhone) lines.push('연락처: ' + (copyMask ? maskPhone(pPhone) : pPhone));
+            if (pAddress) lines.push('주소: ' + (copyMask ? maskAddress(pAddress) : pAddress));
+            if (pMemo) lines.push('요청사항: ' + (copyMask ? '*** (마스킹됨)' : pMemo));
+            if (copyMask) lines.push('(개인정보 마스킹 적용됨)');
+          }
+          lines.push('당일 가격·재고 확인 부탁드립니다.');
+          var text = lines.join('\n');
+          function done(){
+            showToast(!hasPersonal
+              ? '주문 문의 문구가 복사됐습니다. 문자·카카오톡으로 보내거나 전화로 알려 주세요.'
+              : copyMask
+                ? '주문 문의 문구가 복사됐습니다. (개인정보 마스킹 적용) 문자·카카오톡으로 보내거나 전화로 알려 주세요.'
+                : '주문 문의 문구가 복사됐습니다. 전체 개인정보가 포함됐으니 확인 후 문자·카카오톡으로 보내 주세요.');
+          }
+          function fail(){
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch(e){ showToast('복사에 실패했습니다. 수량을 다시 확인해 주세요.'); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(done, fail);
+          } else { fail(); }
+        });
+
+        /* ---------- 주문판: 주문 목록 · 진행상태 관리 (이 브라우저에만 저장) ---------- */
+        var STATUSES = ['접수', '입금확인', '준비중', '발송', '배송완료', '취소'];
+        var STORAGE_KEY = 'haneulnongsa-orders-v1';
+        var orders = loadOrders();
+        var activeFilter = '전체';
+        var filtersEl = document.getElementById('filters');
+        var ordersEl = document.getElementById('orders');
+        var form = document.getElementById('order-form');
+        var formError = document.getElementById('form-error');
+
+        /* 관리자 모드: 비밀번호는 해시만 저장, 로그인 상태는 메모리에만 유지(새로고침 시 로그아웃) */
+        var ADMIN_KEY = 'haneulnongsa-admin-v1';
+        var ADMIN_TIMEOUT_MS = 10 * 60 * 1000; // 10분간 활동이 없으면 자동 로그아웃
+        var isAdmin = false;
+        var adminDeadline = 0;
+        var adminTimer = null;
+        var adminFailCount = 0;
+        var adminLockUntil = 0;
+        var adminBarEl = document.getElementById('admin-bar');
+        var maskNoteEl = document.getElementById('mask-note');
+
+        function loadOrders(){
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch(e){ return []; }
+        }
+        function saveOrders(){
+          try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+          catch(e){ showToast('브라우저 저장 공간에 저장하지 못했습니다.'); }
+        }
+        function esc(s){
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function orderTotals(order){
+          var lo = 0, hi = 0;
+          order.items.forEach(function(it){ lo += it.lo * it.qty; hi += it.hi * it.qty; });
+          return { lo: lo, hi: hi, text: totalsText(lo, hi) };
+        }
+        function fmtDate(ts){
+          var d = new Date(ts);
+          function p(n){ return (n < 10 ? '0' : '') + n; }
+          return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+            ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+        }
+
+        /* 주문 비밀번호: 평문 저장 금지, 무작위 솔트 + SHA-256 해시만 저장 */
+        function bytesToHex(bytes){
+          return Array.prototype.map.call(bytes, function(b){
+            return (b < 16 ? '0' : '') + b.toString(16);
+          }).join('');
+        }
+        function makeSalt(){
+          var buf = new Uint8Array(16);
+          window.crypto.getRandomValues(buf);
+          return bytesToHex(buf);
+        }
+        function hashPassword(password, salt){
+          if (!window.crypto || !window.crypto.subtle){
+            return Promise.reject(new Error('no-subtle-crypto'));
+          }
+          var data = new TextEncoder().encode(salt + ':' + password);
+          return window.crypto.subtle.digest('SHA-256', data).then(function(buf){
+            return bytesToHex(new Uint8Array(buf));
+          });
+        }
+        function verifyPassword(order, password){
+          if (!order.pwHash || !order.pwSalt) return Promise.resolve(false);
+          return hashPassword(password, order.pwSalt).then(function(hash){
+            return hash === order.pwHash;
+          });
+        }
+        function isLocked(order){
+          return order.status === '발송' || order.status === '배송완료';
+        }
+
+        /* ---------- 관리자 모드 ---------- */
+        function loadAdminCred(){
+          try {
+            var raw = window.localStorage.getItem(ADMIN_KEY);
+            var parsed = raw ? JSON.parse(raw) : null;
+            return (parsed && parsed.pwHash && parsed.pwSalt) ? parsed : null;
+          } catch(e){ return null; }
+        }
+        function saveAdminCred(cred){
+          window.localStorage.setItem(ADMIN_KEY, JSON.stringify(cred));
+        }
+        function adminRemainingText(){
+          var remain = Math.max(0, adminDeadline - Date.now());
+          var sec = Math.ceil(remain / 1000);
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return m + '분 ' + (s < 10 ? '0' : '') + s + '초';
+        }
+        function renderAdminBar(){
+          var cred = loadAdminCred();
+          if (isAdmin){
+            adminBarEl.innerHTML =
+              '<span class="admin-title">관리자 모드</span>' +
+              '<span class="admin-badge">로그인 중</span>' +
+              '<span class="admin-desc">전체 개인정보가 표시되며 상태 변경·삭제가 가능합니다. ' +
+              '<span id="admin-countdown">' + adminRemainingText() + '</span>간 활동이 없으면 자동 로그아웃됩니다.</span>' +
+              '<span class="admin-actions">' +
+              '<button type="button" class="admin-btn" id="admin-change-btn">비밀번호 변경</button>' +
+              '<button type="button" class="admin-btn solid" id="admin-logout-btn">로그아웃</button>' +
+              '</span>';
+            document.getElementById('admin-logout-btn').addEventListener('click', function(){
+              adminLogout(false);
+            });
+            document.getElementById('admin-change-btn').addEventListener('click', openAdminChangePassword);
+            maskNoteEl.innerHTML = '<b>관리자 모드</b> — 전체 개인정보가 표시되고 있습니다. 사용을 마치면 로그아웃해 주세요. 로그아웃하면 즉시 마스킹 표시로 돌아갑니다.';
+          } else if (!cred){
+            adminBarEl.innerHTML =
+              '<span class="admin-title">관리자 모드</span>' +
+              '<span class="admin-desc">관리자 비밀번호가 아직 설정되지 않았습니다. 최초 설정 후 로그인하면 전체 개인정보 확인과 주문 상태 변경·삭제가 가능합니다. 일반 화면에서는 항상 마스킹되어 표시됩니다.</span>' +
+              '<span class="admin-actions">' +
+              '<button type="button" class="admin-btn solid" id="admin-setup-btn">관리자 비밀번호 최초 설정</button>' +
+              '</span>';
+            document.getElementById('admin-setup-btn').addEventListener('click', openAdminSetup);
+            maskNoteEl.innerHTML = '<b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.';
+          } else {
+            adminBarEl.innerHTML =
+              '<span class="admin-title">관리자 모드</span>' +
+              '<span class="admin-desc">일반 화면에서는 개인정보가 항상 마스킹됩니다. 전체 정보 확인과 주문 상태 변경·삭제는 관리자 로그인 후에만 가능합니다.</span>' +
+              '<span class="admin-actions">' +
+              '<button type="button" class="admin-btn solid" id="admin-login-btn">관리자 로그인</button>' +
+              '</span>';
+            document.getElementById('admin-login-btn').addEventListener('click', openAdminLogin);
+            maskNoteEl.innerHTML = '<b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.';
+          }
+        }
+        function touchAdminSession(){
+          if (!isAdmin) return;
+          adminDeadline = Date.now() + ADMIN_TIMEOUT_MS;
+        }
+        function startAdminSession(){
+          isAdmin = true;
+          adminFailCount = 0;
+          touchAdminSession();
+          clearInterval(adminTimer);
+          adminTimer = setInterval(function(){
+            if (!isAdmin){ clearInterval(adminTimer); return; }
+            if (Date.now() >= adminDeadline){
+              adminLogout(true);
+              return;
+            }
+            var el = document.getElementById('admin-countdown');
+            if (el) el.textContent = adminRemainingText();
+          }, 1000);
+          renderAdminBar();
+          renderOrders();
+        }
+        function adminLogout(auto){
+          isAdmin = false;
+          adminDeadline = 0;
+          clearInterval(adminTimer);
+          closeModal(); // 전체 정보가 열린 수정 화면도 함께 닫음
+          renderAdminBar();
+          renderOrders();
+          showToast(auto
+            ? '10분간 활동이 없어 관리자 자동 로그아웃됐습니다. 개인정보가 다시 마스킹됩니다.'
+            : '관리자 로그아웃됐습니다. 개인정보가 다시 마스킹됩니다.');
+        }
+        ['pointerdown', 'keydown'].forEach(function(evName){
+          document.addEventListener(evName, function(){ touchAdminSession(); }, true);
+        });
+        function openAdminSetup(){
+          var modal = openModal(
+            '<h3>관리자 비밀번호 최초 설정</h3>' +
+            '<p class="hint">관리자 비밀번호는 평문으로 저장되지 않고 해시로만 이 브라우저에 저장됩니다. ' +
+            '비밀번호를 잊어버리면 복구할 수 없으니 안전한 곳에 따로 보관해 주세요. ' +
+            '설정 후 로그인하면 전체 개인정보 확인과 주문 상태 변경·삭제가 가능해집니다.</p>' +
+            '<div class="form-error" role="alert"></div>' +
+            '<form novalidate>' +
+            '<div class="field"><label for="a-new">관리자 비밀번호 <span class="req">*</span></label>' +
+            '<input id="a-new" type="password" autocomplete="new-password" minlength="8" placeholder="8자리 이상" /></div>' +
+            '<div class="field"><label for="a-new2">관리자 비밀번호 확인 <span class="req">*</span></label>' +
+            '<input id="a-new2" type="password" autocomplete="new-password" minlength="8" placeholder="비밀번호를 한 번 더 입력" /></div>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="submit" class="btn-ok">설정하고 로그인</button>' +
+            '</div></form>'
+          );
+          var error = modal.querySelector('.form-error');
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          modal.querySelector('#a-new').focus();
+          modal.querySelector('form').addEventListener('submit', function(ev){
+            ev.preventDefault();
+            var pw = modal.querySelector('#a-new').value;
+            var pw2 = modal.querySelector('#a-new2').value;
+            if (pw.length < 8 || pw !== pw2){
+              error.textContent = pw.length < 8
+                ? '관리자 비밀번호를 8자리 이상 입력해 주세요.'
+                : '관리자 비밀번호 확인이 일치하지 않습니다.';
+              error.classList.add('show');
+              return;
+            }
+            var salt = makeSalt();
+            hashPassword(pw, salt).then(function(pwHash){
+              try {
+                saveAdminCred({ pwSalt: salt, pwHash: pwHash, createdAt: Date.now(), updatedAt: Date.now() });
+              } catch(e){
+                error.textContent = '브라우저 저장 공간에 저장하지 못했습니다.';
+                error.classList.add('show');
+                return;
+              }
+              closeModal();
+              startAdminSession();
+              showToast('관리자 비밀번호가 설정됐고 로그인됐습니다. 10분간 활동이 없으면 자동 로그아웃됩니다.');
+            }).catch(function(){
+              error.textContent = '비밀번호를 안전하게 저장할 수 없습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
+              error.classList.add('show');
+            });
+          });
+        }
+        function openAdminLogin(){
+          var modal = openModal(
+            '<h3>관리자 로그인</h3>' +
+            '<p class="hint">로그인하면 마스킹이 해제된 전체 개인정보가 표시되고 주문 상태 변경·삭제가 가능해집니다. ' +
+            '10분간 활동이 없으면 자동으로 로그아웃됩니다.</p>' +
+            '<div class="form-error" role="alert"></div>' +
+            '<form novalidate><div class="field">' +
+            '<label for="a-password">관리자 비밀번호</label>' +
+            '<input id="a-password" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="submit" class="btn-ok">로그인</button>' +
+            '</div></form>'
+          );
+          var input = modal.querySelector('#a-password');
+          var error = modal.querySelector('.form-error');
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          input.focus();
+          modal.querySelector('form').addEventListener('submit', function(ev){
+            ev.preventDefault();
+            var cred = loadAdminCred();
+            if (!cred){ closeModal(); renderAdminBar(); return; }
+            if (Date.now() < adminLockUntil){
+              error.textContent = '로그인 시도가 많아 잠시 잠겼습니다. ' +
+                Math.ceil((adminLockUntil - Date.now()) / 1000) + '초 후 다시 시도해 주세요.';
+              error.classList.add('show');
+              return;
+            }
+            hashPassword(input.value, cred.pwSalt).then(function(hash){
+              input.value = '';
+              if (hash !== cred.pwHash){
+                adminFailCount++;
+                if (adminFailCount >= 5){
+                  adminLockUntil = Date.now() + 60 * 1000;
+                  adminFailCount = 0;
+                  error.textContent = '비밀번호가 맞지 않습니다. 로그인 시도가 많아 1분간 잠깁니다.';
+                } else {
+                  error.textContent = '비밀번호가 맞지 않습니다. 다시 입력해 주세요.';
+                }
+                error.classList.add('show');
+                input.focus();
+                return;
+              }
+              closeModal();
+              startAdminSession();
+              showToast('관리자 로그인됐습니다. 사용 후 로그아웃해 주세요.');
+            }).catch(function(){
+              error.textContent = '비밀번호 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+              error.classList.add('show');
+            });
+          });
+        }
+        function openAdminChangePassword(){
+          if (!isAdmin) return;
+          var modal = openModal(
+            '<h3>관리자 비밀번호 변경</h3>' +
+            '<p class="hint">현재 비밀번호를 확인한 뒤 새 비밀번호(8자리 이상)로 바꿉니다. 새 비밀번호도 해시로만 저장됩니다.</p>' +
+            '<div class="form-error" role="alert"></div>' +
+            '<form novalidate>' +
+            '<div class="field"><label for="a-current">현재 비밀번호 <span class="req">*</span></label>' +
+            '<input id="a-current" type="password" autocomplete="current-password" placeholder="현재 관리자 비밀번호" /></div>' +
+            '<div class="field"><label for="a-new">새 비밀번호 <span class="req">*</span></label>' +
+            '<input id="a-new" type="password" autocomplete="new-password" minlength="8" placeholder="8자리 이상" /></div>' +
+            '<div class="field"><label for="a-new2">새 비밀번호 확인 <span class="req">*</span></label>' +
+            '<input id="a-new2" type="password" autocomplete="new-password" minlength="8" placeholder="새 비밀번호를 한 번 더 입력" /></div>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="submit" class="btn-ok">비밀번호 변경</button>' +
+            '</div></form>'
+          );
+          var error = modal.querySelector('.form-error');
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          modal.querySelector('#a-current').focus();
+          modal.querySelector('form').addEventListener('submit', function(ev){
+            ev.preventDefault();
+            var cred = loadAdminCred();
+            var current = modal.querySelector('#a-current').value;
+            var pw = modal.querySelector('#a-new').value;
+            var pw2 = modal.querySelector('#a-new2').value;
+            if (!cred){ closeModal(); adminLogout(false); return; }
+            if (pw.length < 8 || pw !== pw2){
+              error.textContent = pw.length < 8
+                ? '새 비밀번호를 8자리 이상 입력해 주세요.'
+                : '새 비밀번호 확인이 일치하지 않습니다.';
+              error.classList.add('show');
+              return;
+            }
+            hashPassword(current, cred.pwSalt).then(function(hash){
+              if (hash !== cred.pwHash){
+                error.textContent = '현재 비밀번호가 맞지 않습니다.';
+                error.classList.add('show');
+                return null;
+              }
+              var salt = makeSalt();
+              return hashPassword(pw, salt).then(function(pwHash){
+                saveAdminCred({
+                  pwSalt: salt, pwHash: pwHash,
+                  createdAt: cred.createdAt || Date.now(), updatedAt: Date.now()
+                });
+              });
+            }).then(function(result){
+              if (result === null) return;
+              touchAdminSession();
+              closeModal();
+              showToast('관리자 비밀번호가 변경됐습니다.');
+            }).catch(function(){
+              error.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+              error.classList.add('show');
+            });
+          });
+        }
+
+        /* 모달 (비밀번호 확인 · 주문 수정) */
+        var modalRoot = document.getElementById('modal-root');
+        function closeModal(){ modalRoot.innerHTML = ''; }
+        function openModal(html){
+          modalRoot.innerHTML =
+            '<div class="modal-overlay"><div class="modal" role="dialog" aria-modal="true">' +
+            html + '</div></div>';
+          var overlay = modalRoot.querySelector('.modal-overlay');
+          overlay.addEventListener('click', function(ev){
+            if (ev.target === overlay) closeModal();
+          });
+          overlay.addEventListener('keydown', function(ev){
+            if (ev.key === 'Escape') closeModal();
+          });
+          return modalRoot.querySelector('.modal');
+        }
+        function noticeModal(title, body){
+          var modal = openModal(
+            '<h3>' + esc(title) + '</h3><p class="hint">' + esc(body) + '</p>' +
+            '<div class="modal-actions"><button type="button" class="btn-ok" data-close>확인</button></div>'
+          );
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          modal.querySelector('[data-close]').focus();
+        }
+        function confirmModal(title, body, okLabel, onOk){
+          var modal = openModal(
+            '<h3>' + esc(title) + '</h3><p class="hint">' + esc(body) + '</p>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="button" class="btn-ok danger" data-ok>' + esc(okLabel) + '</button>' +
+            '</div>'
+          );
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          modal.querySelector('[data-ok]').addEventListener('click', function(){
+            closeModal();
+            onOk();
+          });
+          modal.querySelector('[data-close]').focus();
+        }
+        /* 비밀번호가 맞아야 onOk 실행. actionLabel: '수정' | '취소' | '삭제' */
+        function askPassword(order, actionLabel, onOk){
+          if (!order.pwHash){
+            noticeModal('비밀번호가 등록되지 않은 주문입니다',
+              '이 주문은 비밀번호 등록 기능이 생기기 전에 접수되어 본인 확인을 할 수 없습니다. 주문 ' +
+              actionLabel + '이 필요하면 관리자에게 문의해 주세요.');
+            return;
+          }
+          var modal = openModal(
+            '<h3>주문 ' + esc(actionLabel) + ' — 비밀번호 확인</h3>' +
+            '<p class="hint">' + esc(maskName(order.name)) + ' 님 주문입니다. 주문할 때 등록한 비밀번호를 입력해 주세요. 비밀번호가 확인되면 수정 화면에서만 전체 정보가 표시됩니다. 비밀번호를 잊어버리면 관리자에게 문의해 주세요.</p>' +
+            '<div class="form-error" role="alert"></div>' +
+            '<form novalidate><div class="field">' +
+            '<label for="m-password">주문 비밀번호</label>' +
+            '<input id="m-password" type="password" autocomplete="current-password" placeholder="등록한 비밀번호" />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="submit" class="btn-ok' + (actionLabel === '삭제' ? ' danger' : '') + '">' +
+            esc(actionLabel) + ' 계속하기</button>' +
+            '</div></form>'
+          );
+          var input = modal.querySelector('#m-password');
+          var error = modal.querySelector('.form-error');
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          input.focus();
+          modal.querySelector('form').addEventListener('submit', function(ev){
+            ev.preventDefault();
+            verifyPassword(order, input.value).then(function(ok){
+              input.value = '';
+              if (!ok){
+                error.textContent = '비밀번호가 맞지 않습니다. 다시 입력해 주세요. 잊어버리면 관리자에게 문의해 주세요.';
+                error.classList.add('show');
+                input.focus();
+                return;
+              }
+              closeModal();
+              onOk();
+            }).catch(function(){
+              error.textContent = '비밀번호 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+              error.classList.add('show');
+            });
+          });
+        }
+        function openEditForm(order){
+          var itemsHtml = order.items.map(function(it, i){
+            return '<div class="edit-item"><span>' + esc(it.name) + ' ' + esc(it.unit) +
+              ' (' + range(it.lo, it.hi) + ')</span>' +
+              '<input type="number" min="0" max="999" step="1" inputmode="numeric" ' +
+              'data-qty-index="' + i + '" value="' + it.qty + '" ' +
+              'aria-label="' + esc(it.name) + ' ' + esc(it.unit) + ' 수량" /></div>';
+          }).join('');
+          var modal = openModal(
+            '<h3>주문 수정</h3>' +
+            '<p class="hint">' + (isAdmin
+              ? '관리자 모드로 전체 정보가 표시됩니다. '
+              : '비밀번호가 확인되어 이 수정 화면에서만 전체 정보가 표시됩니다. ') +
+            '이름·연락처·주소·요청사항과 상품 수량을 바꿀 수 있습니다. 수량을 0으로 하면 해당 상품이 빠집니다. 발송이 시작되면 수정할 수 없습니다. 공용 기기에서는 확인 후 이 화면을 닫아 주세요.</p>' +
+            '<div class="form-error" role="alert"></div>' +
+            '<form novalidate>' +
+            '<div class="field"><label for="e-name">이름 <span class="req">*</span></label>' +
+            '<input id="e-name" type="text" autocomplete="name" value="' + esc(order.name) + '" /></div>' +
+            '<div class="field"><label for="e-phone">연락처 <span class="req">*</span></label>' +
+            '<input id="e-phone" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(order.phone) + '" /></div>' +
+            '<div class="field"><label for="e-address">주소 <span class="req">*</span></label>' +
+            '<input id="e-address" type="text" autocomplete="street-address" value="' + esc(order.address) + '" /></div>' +
+            '<div class="field"><label for="e-memo">요청사항</label>' +
+            '<textarea id="e-memo">' + esc(order.memo || '') + '</textarea></div>' +
+            '<div class="field"><label>상품 수량</label><div class="edit-items">' + itemsHtml + '</div></div>' +
+            '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-close>닫기</button>' +
+            '<button type="submit" class="btn-ok">수정 저장</button>' +
+            '</div></form>'
+          );
+          var error = modal.querySelector('.form-error');
+          modal.querySelector('[data-close]').addEventListener('click', closeModal);
+          modal.querySelector('#e-name').focus();
+          modal.querySelector('form').addEventListener('submit', function(ev){
+            ev.preventDefault();
+            if (isLocked(order) || order.status === '취소'){
+              closeModal();
+              noticeModal('수정할 수 없는 주문입니다',
+                '발송이 시작됐거나 취소된 주문은 수정할 수 없습니다. 변경이 필요하면 관리자에게 문의해 주세요.');
+              renderOrders();
+              return;
+            }
+            var name = modal.querySelector('#e-name').value.trim();
+            var phone = modal.querySelector('#e-phone').value.trim();
+            var address = modal.querySelector('#e-address').value.trim();
+            var memo = modal.querySelector('#e-memo').value.trim();
+            var newItems = [];
+            var qtyOk = true;
+            modal.querySelectorAll('[data-qty-index]').forEach(function(input){
+              var qty = parseInt(input.value, 10);
+              if (isNaN(qty) || qty < 0 || qty > 999){ qtyOk = false; return; }
+              if (qty > 0){
+                var it = order.items[parseInt(input.getAttribute('data-qty-index'), 10)];
+                newItems.push({ name: it.name, unit: it.unit, lo: it.lo, hi: it.hi, qty: qty });
+              }
+            });
+            var problems = [];
+            if (!name) problems.push('이름을 입력해 주세요');
+            if (!phone) problems.push('연락처를 입력해 주세요');
+            if (!address) problems.push('주소를 입력해 주세요');
+            if (!qtyOk) problems.push('수량은 0~999 사이 숫자로 입력해 주세요');
+            if (qtyOk && !newItems.length) problems.push('상품이 최소 1개는 있어야 합니다. 전부 빼려면 주문 취소를 이용해 주세요');
+            if (problems.length){
+              error.textContent = problems.join(' · ');
+              error.classList.add('show');
+              return;
+            }
+            order.name = name; order.phone = phone; order.address = address;
+            order.memo = memo; order.items = newItems;
+            order.updatedAt = Date.now();
+            saveOrders();
+            closeModal();
+            renderOrders();
+            showToast(maskName(name) + ' 님 주문이 수정됐습니다.');
+          });
+        }
+
+        function renderFilters(){
+          filtersEl.innerHTML = '';
+          ['전체'].concat(STATUSES).forEach(function(st){
+            var count = st === '전체' ? orders.length
+              : orders.filter(function(o){ return o.status === st; }).length;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter';
+            btn.setAttribute('aria-pressed', activeFilter === st ? 'true' : 'false');
+            btn.textContent = st + ' ' + count;
+            btn.addEventListener('click', function(){
+              activeFilter = st;
+              renderOrders();
+            });
+            filtersEl.appendChild(btn);
+          });
+        }
+
+        function renderOrders(){
+          renderFilters();
+          ordersEl.innerHTML = '';
+          var visible = orders.filter(function(o){
+            return activeFilter === '전체' || o.status === activeFilter;
+          });
+          if (!visible.length){
+            var empty = document.createElement('div');
+            empty.className = 'orders-empty';
+            empty.innerHTML = orders.length
+              ? '<b>이 상태의 주문이 없습니다</b>다른 상태 필터를 선택해 보세요.'
+              : '<b>등록된 주문이 없습니다</b>상품을 고르고 주문서를 작성하면 여기에 주문이 쌓입니다.';
+            ordersEl.appendChild(empty);
+            return;
+          }
+          visible.forEach(function(order){
+            var t = orderTotals(order);
+            var el = document.createElement('article');
+            el.className = 'order';
+            var itemsHtml = order.items.map(function(it){
+              return '<li><span>' + esc(it.name) + ' ' + esc(it.unit) + ' × ' + it.qty + '개</span>' +
+                '<span class="amt2">' + range(it.lo * it.qty, it.hi * it.qty) + '</span></li>';
+            }).join('');
+            /* 일반 화면은 항상 마스킹, 관리자 로그인 시에만 전체 정보 표시 */
+            var dispName = isAdmin ? order.name : maskName(order.name);
+            var dispPhone = isAdmin ? order.phone : maskPhone(order.phone);
+            var dispAddress = isAdmin ? order.address : maskAddress(order.address);
+            var dispMemo = isAdmin ? order.memo : '*** (마스킹됨)';
+            var flowHtml = STATUSES.map(function(st, i){
+              var arrow = i > 0 && i < STATUSES.length - 1 ? '<span class="arrow" aria-hidden="true">→</span>' : '';
+              return arrow + '<button type="button" class="step-btn" data-status="' + st + '"' +
+                ' aria-pressed="' + (order.status === st) + '"' +
+                (isAdmin ? '' : ' disabled title="상태 변경은 관리자 로그인 후 가능합니다"') +
+                ' aria-label="' + esc(dispName) + ' 주문 상태를 ' + st + '(으)로 변경">' + st + '</button>';
+            }).join('');
+            el.innerHTML =
+              '<div class="order-head">' +
+                '<span><span class="who">' + esc(dispName) + '</span> ' +
+                '<span class="when">' + fmtDate(order.createdAt) + ' 접수</span></span>' +
+                '<span class="status-badge" data-status="' + esc(order.status) + '">' + esc(order.status) + '</span>' +
+              '</div>' +
+              '<ul class="order-items">' + itemsHtml + '</ul>' +
+              '<div class="order-meta">' +
+                '<span>연락처 ' + esc(dispPhone) + '</span>' +
+                '<span>주소 ' + esc(dispAddress) + '</span>' +
+                (order.memo ? '<span>요청사항 ' + esc(dispMemo) + '</span>' : '') +
+                (order.updatedAt ? '<span>수정 ' + fmtDate(order.updatedAt) + '</span>' : '') +
+                '<span>' + (order.pwHash
+                  ? '주문 비밀번호 등록됨 · 수정·취소는 주문 비밀번호 확인, 상태 변경·삭제는 관리자 로그인 필요'
+                  : '주문 비밀번호 미등록 · 수정·취소는 관리자 문의, 상태 변경·삭제는 관리자 로그인 필요') + '</span>' +
+              '</div>' +
+              '<div class="order-total">' +
+                '<div class="r"><span>상품 예상 금액</span><span class="v">' + t.text.goods + '</span></div>' +
+                '<div class="r"><span>배송비</span><span class="v">' + t.text.shipping + '</span></div>' +
+                '<div class="r grand"><span>합계 예상</span><span class="v">' + t.text.total + '</span></div>' +
+                '<div class="r"><span></span><span class="v" style="color:var(--muted);font-size:12.5px">단, 20kg 무 등 중량물은 별도 협의</span></div>' +
+              '</div>' +
+              '<div class="flow" role="group" aria-label="진행상태 변경">' + flowHtml +
+                '<span class="spacer"></span>' +
+                '<button type="button" class="edit-btn">주문 수정</button>' +
+                (isAdmin
+                  ? '<button type="button" class="del-btn">주문 삭제</button>'
+                  : '<button type="button" class="edit-btn cancel-btn">주문 취소</button>') +
+              '</div>' +
+              (isAdmin ? '' : '<p class="heavy">진행상태 변경과 주문 삭제는 관리자 로그인 후에만 가능합니다. 주문 수정·취소는 주문 비밀번호로 할 수 있습니다.</p>');
+
+            el.querySelectorAll('.step-btn').forEach(function(btn){
+              btn.addEventListener('click', function(){
+                /* 상태 변경은 관리자 로그인 시에만 가능 */
+                if (!isAdmin) return;
+                var next = btn.getAttribute('data-status');
+                if (next === order.status) return;
+                if (next === '취소' && isLocked(order)){
+                  noticeModal('취소할 수 없는 주문입니다',
+                    '발송이 시작된 주문은 취소할 수 없습니다.');
+                  return;
+                }
+                function applyStatus(){
+                  order.status = next;
+                  order.updatedAt = Date.now();
+                  saveOrders();
+                  renderOrders();
+                  showToast(maskName(order.name) + ' 주문 상태가 ' + order.status + '(으)로 바뀌었습니다.');
+                }
+                if (next === '취소'){
+                  confirmModal('주문을 취소할까요?',
+                    maskName(order.name) + ' 님 주문을 취소 상태로 바꿉니다.',
+                    '취소로 변경', applyStatus);
+                  return;
+                }
+                applyStatus();
+              });
+            });
+            el.querySelector('.edit-btn').addEventListener('click', function(){
+              if (isLocked(order)){
+                noticeModal('수정할 수 없는 주문입니다',
+                  '발송이 시작된 주문은 수정할 수 없습니다. 변경이 필요하면 관리자에게 문의해 주세요.');
+                return;
+              }
+              if (order.status === '취소'){
+                noticeModal('수정할 수 없는 주문입니다',
+                  '취소된 주문은 수정할 수 없습니다. 다시 주문하려면 새 주문서를 작성해 주세요.');
+                return;
+              }
+              /* 관리자는 바로, 주문자는 주문 비밀번호 확인 후에만 전체 정보가 보이는 수정 화면으로 */
+              if (isAdmin){ openEditForm(order); return; }
+              askPassword(order, '수정', function(){ openEditForm(order); });
+            });
+            var cancelBtn = el.querySelector('.cancel-btn');
+            if (cancelBtn){
+              cancelBtn.addEventListener('click', function(){
+                if (isLocked(order)){
+                  noticeModal('취소할 수 없는 주문입니다',
+                    '발송이 시작된 주문은 취소할 수 없습니다. 변경이 필요하면 관리자에게 문의해 주세요.');
+                  return;
+                }
+                if (order.status === '취소'){
+                  noticeModal('이미 취소된 주문입니다', '이 주문은 이미 취소 상태입니다.');
+                  return;
+                }
+                askPassword(order, '취소', function(){
+                  order.status = '취소';
+                  order.updatedAt = Date.now();
+                  saveOrders();
+                  renderOrders();
+                  showToast(maskName(order.name) + ' 님 주문이 취소됐습니다.');
+                });
+              });
+            }
+            var delBtn = el.querySelector('.del-btn');
+            if (delBtn){
+              delBtn.addEventListener('click', function(){
+                /* 삭제는 관리자 로그인 시에만 가능 */
+                if (!isAdmin) return;
+                confirmModal('주문을 삭제할까요?',
+                  maskName(order.name) + ' 님 주문이 목록에서 완전히 삭제됩니다. 삭제한 주문은 되돌릴 수 없습니다.',
+                  '주문 삭제', function(){
+                    orders = orders.filter(function(o){ return o.id !== order.id; });
+                    saveOrders();
+                    renderOrders();
+                    showToast('주문이 삭제됐습니다.');
+                  });
+              });
+            }
+
+            ordersEl.appendChild(el);
+          });
+        }
+
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var name = document.getElementById('f-name').value.trim();
+          var phone = document.getElementById('f-phone').value.trim();
+          var address = document.getElementById('f-address').value.trim();
+          var memo = document.getElementById('f-memo').value.trim();
+          var password = document.getElementById('f-password').value;
+          var password2 = document.getElementById('f-password2').value;
+          var items = selectedItems();
+          var problems = [];
+          if (!items.length) problems.push('상품을 먼저 선택해 주세요');
+          if (!name) problems.push('이름을 입력해 주세요');
+          if (!phone) problems.push('연락처를 입력해 주세요');
+          if (!address) problems.push('주소를 입력해 주세요');
+          if (password.length < 4) problems.push('주문 비밀번호를 4자리 이상 등록해 주세요');
+          else if (password !== password2) problems.push('주문 비밀번호 확인이 일치하지 않습니다');
+          if (problems.length){
+            formError.textContent = problems.join(' · ');
+            formError.classList.add('show');
+            return;
+          }
+          formError.classList.remove('show');
+          var salt = makeSalt();
+          addBtn.disabled = true;
+          hashPassword(password, salt).then(function(pwHash){
+            orders.unshift({
+              id: 'ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+              createdAt: Date.now(),
+              name: name, phone: phone, address: address, memo: memo,
+              status: '접수',
+              pwSalt: salt, pwHash: pwHash,
+              items: items.map(function(s){
+                return { name: s.name, unit: s.unit, lo: s.lo, hi: s.hi, qty: s.qty };
+              })
+            });
+            saveOrders();
+            activeFilter = '전체';
+            renderOrders();
+            form.reset();
+            cards.forEach(function(card){ card.querySelector('output').textContent = '0'; });
+            render();
+            showToast(maskName(name) + ' 님 주문이 접수 목록에 추가됐습니다. 목록에서는 개인정보가 마스킹되어 표시됩니다.');
+            ordersEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }).catch(function(){
+            formError.textContent = '비밀번호를 안전하게 저장할 수 없어 주문을 등록하지 못했습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
+            formError.classList.add('show');
+            render();
+          });
+        });
+
+        render();
+        renderAdminBar();
+        renderOrders();
+      })();
+    </script>
+  </body>
 </html>
