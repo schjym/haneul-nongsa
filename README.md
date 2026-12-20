@@ -8,6 +8,17 @@
 - **관리자 화면**: <https://schjym.github.io/haneul-nongsa/admin.html>
 - 저장소: `schjym/haneul-nongsa` (공개)
 
+## 📋 공유 주문판 (Google Sheets + Apps Script)
+
+주문판에 등록한 주문은 구글 스프레드시트 **하늘농사_주문관리**의 `orders` 시트에 저장됩니다.
+
+- 스프레드시트: <https://docs.google.com/spreadsheets/d/1WDFfet11Bo5e0MKVYQLBzjcj_FO_8B4eNHBD2DydRLE/edit>
+- 백엔드 코드: [`apps-script/Code.gs`](apps-script/Code.gs), 배포 안내: [`apps-script/README.md`](apps-script/README.md)
+- `index.html` 안의 `var ORDER_API_URL = "";` 에 Apps Script 웹 앱 배포 URL(`.../exec`)을 붙여넣으면 공유 주문판이 연결됩니다.
+  - 비어 있는 동안에는 안내 배지가 표시되고 이 브라우저에만 임시 저장됩니다.
+  - 연결되면 일반 화면에는 서버에서 마스킹된 주문 목록만 내려오고, 관리자 로그인 시에만 전체 정보가 표시됩니다.
+- 최초 배포 후 사이트의 **관리자 모드 → 관리자 비밀번호 최초 설정**에서 관리자 비밀번호를 정하세요.
+
 > ⚠️ 이 저장소는 **누구나 볼 수 있습니다.** 주민등록번호·계좌번호·집 주소 같은 개인정보는 절대 넣지 마세요.
 
 > 📌 이 홈페이지는 저장소의 **`gh-pages` 브랜치**에 있는 파일을 그대로 게시합니다.

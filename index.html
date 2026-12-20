@@ -134,6 +134,16 @@
       .order-main p{margin:0;font-size:15px}
       .order-main ol{margin:14px 0 0;padding-left:22px;display:grid;gap:6px;font-size:15px}
       .order-main b{color:#ffd9a8}
+      .api-badge{
+        margin:0 0 18px;border-radius:12px;padding:11px 16px;font-size:13.5px;font-weight:700;
+        background:var(--surface2);border:1px solid var(--line);color:var(--muted);
+      }
+      .api-badge.ok{background:#dcefe0;border-color:#b9dcc3;color:#175c2e}
+      .api-badge.warn{background:#fdeeda;border-color:#f0cf9d;color:#8a5207}
+      @media (prefers-color-scheme: dark){
+        .api-badge.ok{background:#1d3a26;border-color:#2c5a3b;color:#8fd6a2}
+        .api-badge.warn{background:#3d2c12;border-color:#5d4520;color:#f2b56b}
+      }
 
       /* Steps / status */
       .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -395,7 +405,7 @@
           <p class="lead">가족의 밥상을 떠올리며 배추·무·갓·아욱부터 깻잎·상추, 말린 구기자까지 하나하나 선별해 보내드립니다. 오늘 한 끼가 더 맛있고 건강하기를 바라는 마음으로, 하늘농사가 정성을 담아 준비하겠습니다.</p>
           <div class="cta">
             <a class="btn btn-solid" href="#prices">상품 가격 보기</a>
-            <a class="btn btn-ghost" href="#order">실제 주문 방법 보기</a>
+            <a class="btn btn-ghost" href="#order">주문 방법 보기</a>
           </div>
           <p class="meta">가격 기준일 2026-12-20 · KAMIS·가락시장 시세(2026-12-18~20 조회) 참고 · 시세에 따라 변동될 수 있습니다</p>
         </div>
@@ -563,15 +573,16 @@
 
       <section id="order-board">
         <h2>주문판</h2>
-        <p class="sub">위 가격표에서 상품·규격·수량을 고른 뒤 주문서를 작성하면 이 기기의 주문 목록에 추가됩니다. 개인정보 보호를 위해 일반 화면의 주문 목록에서는 이름·연락처·주소를 항상 마스킹해 표시하며, 전체 정보 확인과 진행상태 변경·삭제는 관리자 로그인 후에만 가능합니다.</p>
+        <p class="sub">위 가격표에서 상품·규격·수량을 고른 뒤 주문서를 작성해 등록하면 <b>주문판에 접수</b>되며, 진행상태를 확인할 수 있습니다. 개인정보 보호를 위해 일반 화면의 주문 목록에서는 이름·연락처·주소를 항상 마스킹해 표시하며, 전체 정보 확인과 진행상태 변경·삭제는 관리자 로그인 후에만 가능합니다.</p>
+        <p class="api-badge" id="order-api-badge" role="status">주문판 연결 상태를 확인하는 중입니다…</p>
 
-        <div class="order-main" role="note" aria-label="실제 주문 방법">
-          <h3>실제 주문은 문자·카카오톡·전화로 보내 주세요</h3>
-          <p>주문판에 등록한 내용은 <b>이 브라우저에만 저장되고 하늘농사로 자동 전송되지 않습니다.</b> 주문판 등록만으로는 주문이 완료되지 않으니, 아래 순서로 꼭 보내 주세요.</p>
+        <div class="order-main" role="note" aria-label="주문 방법 안내">
+          <h3>주문목록으로 접수하며 진행상태를 확인할 수 있어요</h3>
+          <p>가격표에서 상품을 고른 뒤 아래 주문서를 작성해 <b>‘주문판에 등록’</b>을 누르면 주문이 <b>접수</b> 상태로 주문판에 올라옵니다. 주문판에서 <b>접수 → 입금확인 → 준비중 → 발송 → 배송완료</b> 순서로 진행상태를 확인할 수 있습니다.</p>
           <ol>
             <li>가격표에서 상품·규격·수량을 고릅니다.</li>
-            <li>화면 아래 <b>‘주문 문의 문구 복사’</b> 버튼을 누릅니다.</li>
-            <li>복사한 문구를 <b>문자나 카카오톡으로 보내거나, 전화로 알려 주세요.</b> 그때 당일 가격·재고를 확인해 최종 금액을 안내드립니다.</li>
+            <li>주문서에 이름·연락처·주소·주문 비밀번호를 적고 <b>‘주문판에 등록’</b>을 누릅니다.</li>
+            <li>주문판에 <b>‘접수’</b> 상태로 등록되면, 하늘농사가 내용을 확인해 당일 가격·재고를 안내하고 <b>진행상태를 바꿉니다.</b> 주문 내용이 바뀌면 주문 비밀번호로 직접 수정·취소할 수 있습니다.</li>
           </ol>
         </div>
 
@@ -605,14 +616,14 @@
               <label for="f-password2">주문 비밀번호 확인 <span class="req">*</span></label>
               <input id="f-password2" name="password2" type="password" autocomplete="new-password" minlength="4" placeholder="비밀번호를 한 번 더 입력" />
             </div>
-            <button class="submit-btn" id="add-order-btn" type="submit" disabled>이 기기의 주문 목록에 추가</button>
+            <button class="submit-btn" id="add-order-btn" type="submit" disabled>주문판에 등록(접수)</button>
             <div class="privacy-box">
               <h4>개인정보 수집·이용 안내</h4>
               <ul>
                 <li><b>수집 항목</b> — 이름, 연락처, 주소, 요청사항, 주문 비밀번호(평문이 아닌 해시로 저장)</li>
-                <li><b>수집·이용 목적</b> — 주문 문의 문구 작성, 본인 확인 후 이 기기의 주문 기록 수정·취소</li>
-                <li><b>저장 위치·보유 기간</b> — 외부 서버나 하늘농사로 전송되지 않고 이 브라우저에만 저장됩니다. 실제 주문은 복사한 주문 문의 문구를 문자·카카오톡·전화로 보내야 접수됩니다. 주문을 삭제하거나 브라우저 데이터를 지우면 함께 삭제되며, 다른 기기·브라우저에서는 보이지 않습니다.</li>
-                <li><b>표시 방식</b> — 주문 목록에서는 이름(예: 홍*동)·연락처(예: 010-****-1234)·주소(시·군·구까지만)를 마스킹해 표시하고, 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 보여드립니다. 관리자 비밀번호도 해시로만 저장되며, 관리자 로그인은 10분간 활동이 없으면 자동으로 로그아웃됩니다.</li>
+                <li><b>수집·이용 목적</b> — 주문 접수 및 진행상태 확인, 본인 확인 후 주문 기록 수정·취소</li>
+                <li><b>저장 위치·보유 기간</b> — 하늘농사 공유 주문판(Google Sheets)에 저장되어 주문 확인과 진행상태 변경에 이용됩니다. 주문 삭제를 요청하거나 처리 완료 후에는 지워드립니다. (공유 주문판 연결 전 임시 모드에서는 이 브라우저에만 저장됩니다.)</li>
+                <li><b>표시 방식</b> — 주문 목록에서는 이름(예: 홍*동)·연락처(예: 010-****-1234)·주소(시·군·구까지만)를 서버에서 마스킹해 표시하고, 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 보여드립니다. 관리자 비밀번호도 해시로만 저장되며, 관리자 로그인은 10분간 활동이 없으면 자동으로 로그아웃됩니다.</li>
                 <li><b>동의 거부 안내</b> — 위 항목 입력을 거부하면 주문 등록은 할 수 없지만, 상품 가격 조회와 주문 문의 문구 복사는 그대로 이용할 수 있습니다. 공용 기기에서는 사용 후 주문을 삭제해 주세요.</li>
               </ul>
             </div>
@@ -635,7 +646,7 @@
                 <button type="button" data-copy-mask="on" aria-pressed="true">마스킹 적용</button>
                 <button type="button" data-copy-mask="off" aria-pressed="false">전체 정보 표시</button>
               </div>
-              <p class="heavy" id="copy-mask-note">주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 실제 주문을 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.</p>
+              <p class="heavy" id="copy-mask-note">주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 주문 문의 문구를 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.</p>
             </div>
           </div>
         </div>
@@ -648,14 +659,14 @@
 
       <section id="order">
         <h2>주문 방법</h2>
-        <p class="sub">실제 주문 접수는 주문 문의 문구를 복사해 문자·카카오톡·전화로 보내는 방식입니다. 주문판은 이 기기에 주문 내용을 기록해 두는 보조 기능입니다.</p>
+        <p class="sub">가격표에서 상품을 고르고 주문서를 작성해 주문판에 등록하면 주문이 접수되며, 주문판에서 진행상태를 확인할 수 있습니다.</p>
         <div class="steps">
           <div class="step"><div class="n">1</div><h3>상품·수량 선택</h3><p>위 가격표에서 규격과 수량을 고릅니다. 예상 금액과 배송비가 계산됩니다.</p></div>
-          <div class="step"><div class="n">2</div><h3>주문 문의 문구 복사</h3><p>화면 아래 ‘주문 문의 문구 복사’ 버튼을 누릅니다. 이름·연락처·주소를 함께 보내려면 주문서에 입력한 뒤 ‘전체 정보 표시’를 선택해 주세요.</p></div>
-          <div class="step"><div class="n">3</div><h3>문자·카카오톡·전화로 주문</h3><p>복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주세요. 이 단계까지 마쳐야 실제 주문이 접수됩니다.</p></div>
+          <div class="step"><div class="n">2</div><h3>주문서 작성·주문판에 등록</h3><p>이름·연락처·주소·주문 비밀번호를 적고 ‘주문판에 등록’ 버튼을 누르면 ‘접수’ 상태로 주문판에 올라갑니다.</p></div>
+          <div class="step"><div class="n">3</div><h3>접수 및 진행상태 확인</h3><p>주문판에서 접수 → 입금확인 → 준비중 → 발송 → 배송완료 순서로 진행상태를 확인할 수 있습니다. 문자·카카오톡·전화로 문의하셔도 됩니다.</p></div>
           <div class="step"><div class="n">4</div><h3>가격·재고 확인</h3><p>당일 시세와 재고를 확인해 최종 가격을 안내합니다. 배송비는 3만 원 이상 무료, 미만 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의).</p></div>
         </div>
-        <div class="note"><b>주문판 안내</b> — 주문판에 추가한 기록은 이 브라우저에만 저장되며 하늘농사로 전송되지 않습니다. 주문 내용을 바꾸거나 취소하려면 문자·카카오톡·전화로 알려 주세요.</div>
+        <div class="note"><b>주문판 안내</b> — 주문판에 등록한 주문은 하늘농사 주문판에 접수되어 관리자가 확인합니다. 주문 내용을 바꾸거나 취소하려면 주문 비밀번호를 입력해 주문판에서 수정·취소하거나 문자·카카오톡·전화로 알려 주세요.</div>
       </section>
 
 
@@ -676,15 +687,15 @@
         </details>
         <details>
           <summary>주문과 결제는 어떻게 하나요?</summary>
-          <p>가격표에서 상품·규격·수량을 고른 뒤 화면 아래 ‘주문 문의 문구 복사’ 버튼을 눌러, 복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주세요. 주문판에 추가한 기록은 이 브라우저에만 저장되고 하늘농사로 자동 전송되지 않으므로, 주문판 등록만으로는 주문이 접수되지 않습니다. 결제 방법과 출고 일정은 주문 확인 시 함께 안내합니다.</p>
+          <p>가격표에서 상품·규격·수량을 고른 뒤 주문서에 이름·연락처·주소·주문 비밀번호를 적고 ‘주문판에 등록’ 버튼을 누르면 주문판에 ‘접수’ 상태로 등록됩니다. 이후 주문판에서 진행상태(접수 → 입금확인 → 준비중 → 발송 → 배송완료)를 확인하실 수 있습니다. 당일 시세·재고 확인 후 최종 금액과 결제 방법·출고 일정을 함께 안내드리며, 문자·카카오톡·전화로 문의하셔도 됩니다.</p>
         </details>
         <details>
           <summary>주문한 내용을 수정하거나 취소할 수 있나요?</summary>
-          <p>이 기기의 주문판 기록은 주문할 때 등록한 비밀번호를 입력해 수정하거나 취소할 수 있습니다. 다만 실제 주문 변경·취소는 문자·카카오톡·전화로 알려 주셔야 반영됩니다. 발송이 시작된 뒤에는 변경이 어려울 수 있으니 그 전에 연락해 주세요.</p>
+          <p>주문판에서 주문할 때 등록한 비밀번호를 입력해 발송 전까지 주문 내용을 수정하거나 취소할 수 있습니다. 발송이 시작된 주문은 수정·취소할 수 없으니 그 전에 연락해 주세요. 문자·카카오톡·전화로 변경을 요청하셔도 됩니다.</p>
         </details>
         <details>
           <summary>개인정보는 어떻게 표시·보호되나요?</summary>
-          <p>주문 목록에서는 이름은 가운데를(예: 홍*동), 연락처는 가운데 4자리를(예: 010-****-1234), 주소는 시·군·구까지만 표시하고 상세주소는 마스킹합니다. 전체 정보는 주문할 때 등록한 비밀번호를 확인한 뒤 수정 화면에서, 또는 관리자 로그인 시에만 볼 수 있으며, 주문 상태 변경과 삭제도 관리자 로그인 후에만 가능합니다. 관리자 로그인은 로그아웃 버튼으로 바로 종료할 수 있고, 10분간 활동이 없으면 자동으로 로그아웃됩니다. 주문 문의 문구를 복사할 때도 마스킹 적용 여부를 직접 고를 수 있으며, 기본값은 마스킹 적용입니다. 입력한 정보는 외부로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+          <p>주문 목록에서는 이름은 가운데를(예: 홍*동), 연락처는 가운데 4자리를(예: 010-****-1234), 주소는 시·군·구까지만 표시하고 상세주소는 서버에서 마스킹합니다. 전체 정보는 주문할 때 등록한 비밀번호를 확인한 뒤 수정 화면에서, 또는 관리자 로그인 시에만 볼 수 있으며, 주문 상태 변경과 삭제도 관리자 로그인 후에만 가능합니다. 관리자 로그인은 로그아웃 버튼으로 바로 종료할 수 있고, 10분간 활동이 없으면 자동으로 로그아웃됩니다. 주문 문의 문구를 복사할 때도 마스킹 적용 여부를 직접 고를 수 있으며, 기본값은 마스킹 적용입니다. 입력한 정보는 하늘농사 공유 주문판에 저장되어 주문 확인에만 이용됩니다. (공유 주문판 연결 전 임시 모드에서는 이 브라우저에만 저장됩니다.)</p>
         </details>
         <details>
           <summary>교환·반품·환불은 어떻게 되나요?</summary>
@@ -724,12 +735,12 @@
         <p class="hint">늘 이용해 주시는 고객님을 위해 주문 방법을 간단히 안내드립니다. 처음 오신 분도 아래 순서대로 쉽게 주문하실 수 있습니다.</p>
         <ol class="welcome-steps">
           <li><span class="n">1</span><span><b>상품·규격·수량 선택</b><span>가격표에서 원하시는 품목의 규격과 수량을 골라 주세요. 예상 금액이 바로 계산됩니다.</span></span></li>
-          <li><span class="n">2</span><span><b>주문 문의 문구 복사</b><span>화면 아래 ‘주문 문의 문구 복사’ 버튼을 눌러 주세요. 주문판 기록은 이 브라우저에만 저장되고 자동으로 전송되지 않습니다.</span></span></li>
-          <li><span class="n">3</span><span><b>문자·카카오톡·전화로 보내기</b><span>복사한 문구를 문자나 카카오톡으로 보내거나 전화로 알려 주시면, 당일 시세·재고를 확인해 최종 가격을 안내드립니다.</span></span></li>
+          <li><span class="n">2</span><span><b>주문서 작성·주문판에 등록</b><span>이름·연락처·주소·주문 비밀번호를 적고 ‘주문판에 등록’을 누르면 ‘접수’ 상태로 주문판에 올라갑니다.</span></span></li>
+          <li><span class="n">3</span><span><b>진행상태 확인</b><span>주문판에서 접수 → 입금확인 → 준비중 → 발송 → 배송완료 순서로 진행상태를 확인하실 수 있습니다. 당일 시세·재고를 확인해 최종 가격을 안내드립니다.</span></span></li>
         </ol>
         <div class="welcome-note">
           <p><b>배송 안내</b> — 상품 금액 3만 원 이상은 무료배송, 3만 원 미만은 배송비 3,500원입니다(단, 20kg 무 등 중량물은 별도 협의).</p>
-          <p><b>주문 수정 안내</b> — 실제 주문 내용을 바꾸거나 취소하시려면 문자·카카오톡·전화로 알려 주세요. 주문판 기록은 이 기기에만 저장됩니다.</p>
+          <p><b>주문 수정 안내</b> — 주문 내용을 바꾸거나 취소하시려면 주문 비밀번호를 입력해 주문판에서 수정·취소하실 수 있습니다. 발송이 시작된 주문은 변경이 어려울 수 있습니다.</p>
         </div>
         <label class="welcome-check" for="welcome-hide-check">
           <input type="checkbox" id="welcome-hide-check" />
@@ -743,6 +754,17 @@
 
     <script>
       (function(){
+        /* ============================================================
+           공유 주문판(Google Sheets + Apps Script) 연결 설정
+           - apps-script/Code.gs 를 구글 Apps Script 웹 앱으로 배포한 뒤,
+             그 웹 앱 URL(.../exec)을 아래 따옴표 안에 붙여넣으면
+             주문이 공유 주문판에 접수되고 진행상태를 함께 확인할 수 있습니다.
+           - 비어 있으면 이 브라우저에만 임시 저장하는 로컬 모드로 동작합니다.
+           ============================================================ */
+        var ORDER_API_URL = "";
+        var SERVER_MODE = !!ORDER_API_URL;
+        var MASK_NOTE_DEFAULT = '<b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.';
+
         var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
         var barLabel = document.getElementById('bar-label');
         var barTotal = document.getElementById('bar-total');
@@ -956,7 +978,7 @@
               b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
             });
             copyMaskNote.textContent = copyMask
-              ? '주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 실제 주문을 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.'
+              ? '주문서에 입력한 이름·연락처·주소가 마스킹된 상태로 문구에 포함됩니다. 주문 문의 문구를 문자·카카오톡으로 보낼 때는 배송을 위해 ‘전체 정보 표시’를 선택하거나, 전화로 직접 알려 주세요.'
               : '주문서에 입력한 이름·연락처·주소 전체가 문구에 포함됩니다. 다른 사람에게 공유하기 전 꼭 확인해 주세요.';
           });
         });
@@ -1006,10 +1028,14 @@
           } else { fail(); }
         });
 
-        /* ---------- 주문판: 주문 목록 · 진행상태 관리 (이 브라우저에만 저장) ---------- */
+        /* ---------- 주문판: 주문 목록 · 진행상태 관리 ----------
+           ORDER_API_URL 이 설정되면 공유 주문판(Google Sheets)에서 불러오고,
+           비어 있으면 이 브라우저(localStorage)에만 임시 저장한다. */
         var STATUSES = ['접수', '입금확인', '준비중', '발송', '배송완료', '취소'];
         var STORAGE_KEY = 'haneulnongsa-orders-v1';
-        var orders = loadOrders();
+        var orders = SERVER_MODE ? [] : loadOrders();
+        var ordersLoading = SERVER_MODE;
+        var ordersLoadError = '';
         var activeFilter = '전체';
         var filtersEl = document.getElementById('filters');
         var ordersEl = document.getElementById('orders');
@@ -1026,6 +1052,9 @@
         var adminLockUntil = 0;
         var adminBarEl = document.getElementById('admin-bar');
         var maskNoteEl = document.getElementById('mask-note');
+        var adminHash = null;        // 서버 모드: 관리자 검증 해시(메모리에만 유지)
+        var adminSalt = '';          // 서버 모드: 관리자 salt(admin_info 응답)
+        var adminConfigured = null;  // 서버 모드: 관리자 비밀번호 설정 여부(null=확인 전)
 
         function loadOrders(){
           try {
@@ -1037,6 +1066,97 @@
         function saveOrders(){
           try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
           catch(e){ showToast('브라우저 저장 공간에 저장하지 못했습니다.'); }
+        }
+
+        /* ---------- 공유 주문판 API (Google Apps Script 웹앱) ---------- */
+        function apiUrl_(params){
+          var qs = Object.keys(params).map(function(k){
+            return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+          }).join('&');
+          return ORDER_API_URL + (ORDER_API_URL.indexOf('?') >= 0 ? '&' : '?') + qs;
+        }
+        function parseApi_(text){
+          var data;
+          try { data = JSON.parse(text); }
+          catch(e){ throw new Error('주문판 응답을 해석하지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
+          if (!data || data.ok !== true){
+            throw new Error((data && data.error) || '주문판 요청을 처리하지 못했습니다.');
+          }
+          return data;
+        }
+        function apiGet_(params){
+          return fetch(apiUrl_(params), { method: 'GET', cache: 'no-store' })
+            .then(function(r){ return r.text(); })
+            .then(parseApi_);
+        }
+        function apiPost_(payload){
+          // Content-Type: text/plain 으로 보내면 CORS 사전 요청(preflight) 없이 Apps Script로 전달된다.
+          return fetch(ORDER_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          }).then(function(r){ return r.text(); }).then(parseApi_);
+        }
+        function normalizeServerOrder_(o){
+          return {
+            id: o.id || o.order_id || '',
+            createdAt: Number(o.createdAt) || Date.now(),
+            updatedAt: Number(o.updatedAt) || 0,
+            name: o.name || '',
+            phone: o.phone || '',
+            address: o.address || '',
+            memo: o.memo || '',
+            items: Array.isArray(o.items) ? o.items.map(function(it){
+              return { name: String(it.name || ''), unit: String(it.unit || ''),
+                       lo: Number(it.lo) || 0, hi: Number(it.hi) || 0, qty: Number(it.qty) || 0 };
+            }) : [],
+            status: o.status || '접수',
+            adminNote: o.adminNote || '',
+            pwSalt: o.pwSalt || '',
+            pwHash: null,
+            hasPassword: o.hasPassword !== false,
+            masked: o.masked !== false,
+            source: 'server'
+          };
+        }
+        function refreshOrders_(){
+          if (!SERVER_MODE) return Promise.resolve();
+          ordersLoadError = '';
+          var req = (isAdmin && adminHash)
+            ? apiPost_({ action: 'admin_list', admin_hash: adminHash })
+            : apiGet_({ action: 'list' });
+          return req.then(function(res){
+            orders = (res.orders || []).map(normalizeServerOrder_);
+            ordersLoading = false;
+            renderOrders();
+          }).catch(function(err){
+            ordersLoading = false;
+            ordersLoadError = (err && err.message) ? err.message : '주문 목록을 불러오지 못했습니다.';
+            renderOrders();
+          });
+        }
+        function refreshAdminInfo_(){
+          if (!SERVER_MODE) return Promise.resolve();
+          return apiGet_({ action: 'admin_info' }).then(function(res){
+            adminConfigured = !!res.admin_set;
+            adminSalt = res.admin_salt || '';
+            renderAdminBar();
+          }).catch(function(){
+            adminConfigured = null;
+            renderAdminBar();
+          });
+        }
+        function renderApiBadge_(){
+          var el = document.getElementById('order-api-badge');
+          if (!el) return;
+          if (SERVER_MODE){
+            el.className = 'api-badge ok';
+            el.textContent = '● 공유 주문판 연결됨 — 주문판에 등록한 주문은 하늘농사 주문판에 접수되며, 진행상태를 함께 확인할 수 있습니다.';
+          } else {
+            el.className = 'api-badge warn';
+            el.textContent = '⚠ 공유 주문판 연결 전(임시 모드) — 지금은 이 브라우저에만 저장되며 다른 기기에서는 주문이 보이지 않습니다. 공유 주문판이 연결되면 등록한 주문이 하늘농사 주문판에 접수됩니다.';
+          }
         }
         function esc(s){
           return String(s == null ? '' : s)
@@ -1076,9 +1196,35 @@
           });
         }
         function verifyPassword(order, password){
+          if (SERVER_MODE){
+            if (!order.pwSalt) return Promise.resolve(false);
+            return hashPassword(password, order.pwSalt).then(function(hash){
+              return apiPost_({ action: 'verify_user', order_id: order.id, pw_hash: hash }).then(function(res){
+                if (res && res.ok === true){
+                  order._pwProof = hash;
+                  /* 비밀번호가 확인된 본인에게만 서버가 돌려준 원문으로 수정 화면을 채운다. */
+                  if (res.order){
+                    order.name = res.order.name != null ? res.order.name : order.name;
+                    order.phone = res.order.phone != null ? res.order.phone : order.phone;
+                    order.address = res.order.address != null ? res.order.address : order.address;
+                    order.memo = res.order.memo != null ? res.order.memo : '';
+                    if (Array.isArray(res.order.items) && res.order.items.length){
+                      order.items = res.order.items.map(function(it){
+                        return { name: String(it.name || ''), unit: String(it.unit || ''),
+                                 lo: Number(it.lo) || 0, hi: Number(it.hi) || 0, qty: Number(it.qty) || 0 };
+                      });
+                    }
+                  }
+                  return true;
+                }
+                return false;
+              });
+            }).catch(function(){ return false; });
+          }
           if (!order.pwHash || !order.pwSalt) return Promise.resolve(false);
           return hashPassword(password, order.pwSalt).then(function(hash){
-            return hash === order.pwHash;
+            if (hash === order.pwHash){ order._pwProof = hash; return true; }
+            return false;
           });
         }
         function isLocked(order){
@@ -1103,6 +1249,48 @@
           return m + '분 ' + (s < 10 ? '0' : '') + s + '초';
         }
         function renderAdminBar(){
+          if (SERVER_MODE){
+            if (isAdmin){
+              adminBarEl.innerHTML =
+                '<span class="admin-title">관리자 모드</span>' +
+                '<span class="admin-badge">로그인 중</span>' +
+                '<span class="admin-desc">전체 개인정보가 표시되며 상태 변경·삭제가 가능합니다. ' +
+                '<span id="admin-countdown">' + adminRemainingText() + '</span>간 활동이 없으면 자동 로그아웃됩니다.</span>' +
+                '<span class="admin-actions">' +
+                '<button type="button" class="admin-btn" id="admin-change-btn">비밀번호 변경</button>' +
+                '<button type="button" class="admin-btn solid" id="admin-logout-btn">로그아웃</button>' +
+                '</span>';
+              document.getElementById('admin-logout-btn').addEventListener('click', function(){
+                adminLogout(false);
+              });
+              document.getElementById('admin-change-btn').addEventListener('click', openAdminChangePassword);
+              maskNoteEl.innerHTML = '<b>관리자 모드</b> — 전체 개인정보가 표시되고 있습니다. 사용을 마치면 로그아웃해 주세요. 로그아웃하면 즉시 마스킹 표시로 돌아갑니다.';
+            } else if (adminConfigured === null){
+              adminBarEl.innerHTML =
+                '<span class="admin-title">관리자 모드</span>' +
+                '<span class="admin-desc">관리자 정보를 확인하는 중입니다…</span>';
+              maskNoteEl.innerHTML = MASK_NOTE_DEFAULT;
+            } else if (adminConfigured === false){
+              adminBarEl.innerHTML =
+                '<span class="admin-title">관리자 모드</span>' +
+                '<span class="admin-desc">관리자 비밀번호가 아직 설정되지 않았습니다. 최초 설정 후 로그인하면 전체 개인정보 확인과 주문 상태 변경·삭제가 가능합니다. 일반 화면에서는 항상 마스킹되어 표시됩니다.</span>' +
+                '<span class="admin-actions">' +
+                '<button type="button" class="admin-btn solid" id="admin-setup-btn">관리자 비밀번호 최초 설정</button>' +
+                '</span>';
+              document.getElementById('admin-setup-btn').addEventListener('click', openAdminSetup);
+              maskNoteEl.innerHTML = MASK_NOTE_DEFAULT;
+            } else {
+              adminBarEl.innerHTML =
+                '<span class="admin-title">관리자 모드</span>' +
+                '<span class="admin-desc">일반 화면에서는 개인정보가 항상 마스킹됩니다. 전체 정보 확인과 주문 상태 변경·삭제는 관리자 로그인 후에만 가능합니다.</span>' +
+                '<span class="admin-actions">' +
+                '<button type="button" class="admin-btn solid" id="admin-login-btn">관리자 로그인</button>' +
+                '</span>';
+              document.getElementById('admin-login-btn').addEventListener('click', openAdminLogin);
+              maskNoteEl.innerHTML = MASK_NOTE_DEFAULT;
+            }
+            return;
+          }
           var cred = loadAdminCred();
           if (isAdmin){
             adminBarEl.innerHTML =
@@ -1127,7 +1315,7 @@
               '<button type="button" class="admin-btn solid" id="admin-setup-btn">관리자 비밀번호 최초 설정</button>' +
               '</span>';
             document.getElementById('admin-setup-btn').addEventListener('click', openAdminSetup);
-            maskNoteEl.innerHTML = '<b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.';
+            maskNoteEl.innerHTML = MASK_NOTE_DEFAULT;
           } else {
             adminBarEl.innerHTML =
               '<span class="admin-title">관리자 모드</span>' +
@@ -1136,7 +1324,7 @@
               '<button type="button" class="admin-btn solid" id="admin-login-btn">관리자 로그인</button>' +
               '</span>';
             document.getElementById('admin-login-btn').addEventListener('click', openAdminLogin);
-            maskNoteEl.innerHTML = '<b>개인정보 마스킹 표시</b> — 아래 주문 목록에서는 이름은 가운데를, 연락처는 가운데 4자리를, 주소는 시·군·구 이후 상세주소를 마스킹해 보여드립니다. 전체 정보는 주문 비밀번호 확인 후 수정 화면에서, 또는 관리자 로그인 시에만 확인할 수 있습니다.';
+            maskNoteEl.innerHTML = MASK_NOTE_DEFAULT;
           }
         }
         function touchAdminSession(){
@@ -1162,11 +1350,19 @@
         }
         function adminLogout(auto){
           isAdmin = false;
+          adminHash = null;
           adminDeadline = 0;
           clearInterval(adminTimer);
           closeModal(); // 전체 정보가 열린 수정 화면도 함께 닫음
           renderAdminBar();
-          renderOrders();
+          if (SERVER_MODE){
+            orders = [];
+            ordersLoading = true;
+            renderOrders();
+            refreshOrders_(); // 로그아웃 즉시 마스킹된 목록으로 다시 불러온다
+          } else {
+            renderOrders();
+          }
           showToast(auto
             ? '10분간 활동이 없어 관리자 자동 로그아웃됐습니다. 개인정보가 다시 마스킹됩니다.'
             : '관리자 로그아웃됐습니다. 개인정보가 다시 마스킹됩니다.');
@@ -1177,7 +1373,7 @@
         function openAdminSetup(){
           var modal = openModal(
             '<h3>관리자 비밀번호 최초 설정</h3>' +
-            '<p class="hint">관리자 비밀번호는 평문으로 저장되지 않고 해시로만 이 브라우저에 저장됩니다. ' +
+            '<p class="hint">관리자 비밀번호는 평문으로 저장되지 않고 해시로만 저장됩니다. ' +
             '비밀번호를 잊어버리면 복구할 수 없으니 안전한 곳에 따로 보관해 주세요. ' +
             '설정 후 로그인하면 전체 개인정보 확인과 주문 상태 변경·삭제가 가능해집니다.</p>' +
             '<div class="form-error" role="alert"></div>' +
@@ -1207,6 +1403,17 @@
             }
             var salt = makeSalt();
             hashPassword(pw, salt).then(function(pwHash){
+              if (SERVER_MODE){
+                return apiPost_({ action: 'admin_init', pw_salt: salt, pw_hash: pwHash }).then(function(){
+                  adminHash = pwHash;
+                  adminSalt = salt;
+                  adminConfigured = true;
+                  closeModal();
+                  startAdminSession();
+                  showToast('관리자 비밀번호가 설정됐고 로그인됐습니다. 10분간 활동이 없으면 자동 로그아웃됩니다.');
+                  return refreshOrders_();
+                });
+              }
               try {
                 saveAdminCred({ pwSalt: salt, pwHash: pwHash, createdAt: Date.now(), updatedAt: Date.now() });
               } catch(e){
@@ -1217,8 +1424,10 @@
               closeModal();
               startAdminSession();
               showToast('관리자 비밀번호가 설정됐고 로그인됐습니다. 10분간 활동이 없으면 자동 로그아웃됩니다.');
-            }).catch(function(){
-              error.textContent = '비밀번호를 안전하게 저장할 수 없습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
+            }).catch(function(err){
+              error.textContent = SERVER_MODE
+                ? ((err && err.message) ? err.message : '관리자 비밀번호를 설정하지 못했습니다. 잠시 후 다시 시도해 주세요.')
+                : '비밀번호를 안전하게 저장할 수 없습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
               error.classList.add('show');
             });
           });
@@ -1244,14 +1453,59 @@
           input.focus();
           modal.querySelector('form').addEventListener('submit', function(ev){
             ev.preventDefault();
-            var cred = loadAdminCred();
-            if (!cred){ closeModal(); renderAdminBar(); return; }
             if (Date.now() < adminLockUntil){
               error.textContent = '로그인 시도가 많아 잠시 잠겼습니다. ' +
                 Math.ceil((adminLockUntil - Date.now()) / 1000) + '초 후 다시 시도해 주세요.';
               error.classList.add('show');
               return;
             }
+            if (SERVER_MODE){
+              if (!adminSalt){
+                apiGet_({ action: 'admin_info' }).then(function(res){
+                  adminConfigured = !!res.admin_set;
+                  adminSalt = res.admin_salt || '';
+                  renderAdminBar();
+                  error.textContent = adminSalt
+                    ? '관리자 정보를 다시 불러왔습니다. 로그인을 한 번 더 눌러 주세요.'
+                    : '관리자 비밀번호가 아직 설정되지 않았습니다.';
+                  error.classList.add('show');
+                }).catch(function(){
+                  error.textContent = '관리자 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+                  error.classList.add('show');
+                });
+                return;
+              }
+              var entered = input.value;
+              hashPassword(entered, adminSalt).then(function(hash){
+                input.value = '';
+                return apiPost_({ action: 'admin_list', admin_hash: hash }).then(function(res){
+                  adminFailCount = 0;
+                  adminHash = hash;
+                  orders = (res.orders || []).map(normalizeServerOrder_);
+                  ordersLoading = false;
+                  closeModal();
+                  startAdminSession();
+                  showToast('관리자 로그인됐습니다. 사용 후 로그아웃해 주세요.');
+                }).catch(function(){
+                  adminFailCount++;
+                  if (adminFailCount >= 5){
+                    adminLockUntil = Date.now() + 60 * 1000;
+                    adminFailCount = 0;
+                    error.textContent = '비밀번호가 맞지 않습니다. 로그인 시도가 많아 1분간 잠깁니다.';
+                  } else {
+                    error.textContent = '비밀번호가 맞지 않습니다. 다시 입력해 주세요.';
+                  }
+                  error.classList.add('show');
+                  input.focus();
+                });
+              }).catch(function(){
+                error.textContent = '비밀번호 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                error.classList.add('show');
+              });
+              return;
+            }
+            var cred = loadAdminCred();
+            if (!cred){ closeModal(); renderAdminBar(); return; }
             hashPassword(input.value, cred.pwSalt).then(function(hash){
               input.value = '';
               if (hash !== cred.pwHash){
@@ -1299,6 +1553,34 @@
           modal.querySelector('#a-current').focus();
           modal.querySelector('form').addEventListener('submit', function(ev){
             ev.preventDefault();
+            if (SERVER_MODE){
+              var curS = modal.querySelector('#a-current').value;
+              var newPwS = modal.querySelector('#a-new').value;
+              var newPwS2 = modal.querySelector('#a-new2').value;
+              if (newPwS.length < 8 || newPwS !== newPwS2){
+                error.textContent = newPwS.length < 8
+                  ? '새 비밀번호를 8자리 이상 입력해 주세요.'
+                  : '새 비밀번호 확인이 일치하지 않습니다.';
+                error.classList.add('show');
+                return;
+              }
+              var newSaltS = makeSalt();
+              hashPassword(curS, adminSalt).then(function(curHash){
+                return hashPassword(newPwS, newSaltS).then(function(newHash){
+                  return apiPost_({ action: 'admin_init', admin_hash: curHash, pw_salt: newSaltS, pw_hash: newHash }).then(function(){
+                    adminHash = newHash;
+                    adminSalt = newSaltS;
+                    touchAdminSession();
+                    closeModal();
+                    showToast('관리자 비밀번호가 변경됐습니다.');
+                  });
+                });
+              }).catch(function(err){
+                error.textContent = (err && err.message) ? err.message : '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                error.classList.add('show');
+              });
+              return;
+            }
             var cred = loadAdminCred();
             var current = modal.querySelector('#a-current').value;
             var pw = modal.querySelector('#a-new').value;
@@ -1377,7 +1659,7 @@
         }
         /* 비밀번호가 맞아야 onOk 실행. actionLabel: '수정' | '취소' | '삭제' */
         function askPassword(order, actionLabel, onOk){
-          if (!order.pwHash){
+          if (!(order.hasPassword || order.pwHash)){
             noticeModal('비밀번호가 등록되지 않은 주문입니다',
               '이 주문은 비밀번호 등록 기능이 생기기 전에 접수되어 본인 확인을 할 수 없습니다. 주문 ' +
               actionLabel + '이 필요하면 관리자에게 문의해 주세요.');
@@ -1486,6 +1768,25 @@
               error.classList.add('show');
               return;
             }
+            if (SERVER_MODE){
+              var itemPayload = newItems.map(function(it){
+                return { name: it.name, unit: it.unit, lo: it.lo, hi: it.hi, qty: it.qty };
+              });
+              var payload = isAdmin
+                ? { action: 'admin_update', admin_hash: adminHash, order_id: order.id,
+                    name: name, phone: phone, address: address, memo: memo, items: itemPayload }
+                : { action: 'update_by_user', order_id: order.id, pw_hash: order._pwProof || '',
+                    name: name, phone: phone, address: address, memo: memo, items: itemPayload };
+              apiPost_(payload).then(function(){
+                closeModal();
+                showToast(maskName(name) + ' 님 주문이 수정됐습니다.');
+                return refreshOrders_();
+              }).catch(function(err){
+                error.textContent = (err && err.message) ? err.message : '수정 내용을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+                error.classList.add('show');
+              });
+              return;
+            }
             order.name = name; order.phone = phone; order.address = address;
             order.memo = memo; order.items = newItems;
             order.updatedAt = Date.now();
@@ -1512,11 +1813,50 @@
             });
             filtersEl.appendChild(btn);
           });
+          if (SERVER_MODE){
+            var ref = document.createElement('button');
+            ref.type = 'button';
+            ref.className = 'filter';
+            ref.setAttribute('aria-label', '주문 목록 새로고침');
+            ref.textContent = '↻ 새로고침';
+            ref.addEventListener('click', function(){
+              ordersLoading = true;
+              renderOrders();
+              refreshOrders_();
+            });
+            filtersEl.appendChild(ref);
+          }
         }
 
         function renderOrders(){
           renderFilters();
           ordersEl.innerHTML = '';
+          if (SERVER_MODE && ordersLoading){
+            var loadingBox = document.createElement('div');
+            loadingBox.className = 'orders-empty';
+            loadingBox.innerHTML = '<b>주문 목록을 불러오는 중입니다</b>공유 주문판에 연결하고 있습니다…';
+            ordersEl.appendChild(loadingBox);
+            return;
+          }
+          if (SERVER_MODE && ordersLoadError){
+            var errorBox = document.createElement('div');
+            errorBox.className = 'orders-empty';
+            errorBox.innerHTML = '<b>주문 목록을 불러오지 못했습니다</b>' + esc(ordersLoadError);
+            var retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'admin-btn';
+            retryBtn.style.marginTop = '12px';
+            retryBtn.textContent = '다시 불러오기';
+            retryBtn.addEventListener('click', function(){
+              ordersLoading = true;
+              renderOrders();
+              refreshOrders_();
+            });
+            errorBox.appendChild(document.createElement('br'));
+            errorBox.appendChild(retryBtn);
+            ordersEl.appendChild(errorBox);
+            return;
+          }
           var visible = orders.filter(function(o){
             return activeFilter === '전체' || o.status === activeFilter;
           });
@@ -1525,7 +1865,7 @@
             empty.className = 'orders-empty';
             empty.innerHTML = orders.length
               ? '<b>이 상태의 주문이 없습니다</b>다른 상태 필터를 선택해 보세요.'
-              : '<b>등록된 주문이 없습니다</b>상품을 고르고 주문서를 작성하면 여기에 주문이 쌓입니다.';
+              : '<b>등록된 주문이 없습니다</b>상품을 고르고 주문서를 작성해 등록하면 여기에 접수됩니다.';
             ordersEl.appendChild(empty);
             return;
           }
@@ -1537,11 +1877,12 @@
               return '<li><span>' + esc(it.name) + ' ' + esc(it.unit) + ' × ' + it.qty + '개</span>' +
                 '<span class="amt2">' + range(it.lo * it.qty, it.hi * it.qty) + '</span></li>';
             }).join('');
-            /* 일반 화면은 항상 마스킹, 관리자 로그인 시에만 전체 정보 표시 */
-            var dispName = isAdmin ? order.name : maskName(order.name);
-            var dispPhone = isAdmin ? order.phone : maskPhone(order.phone);
-            var dispAddress = isAdmin ? order.address : maskAddress(order.address);
-            var dispMemo = isAdmin ? order.memo : '*** (마스킹됨)';
+            /* 일반 화면은 항상 마스킹, 관리자 로그인 시에만 전체 정보 표시
+               (서버 목록은 이미 서버에서 마스킹되어 내려오므로 그대로 표시) */
+            var dispName = isAdmin ? order.name : (order.masked ? order.name : maskName(order.name));
+            var dispPhone = isAdmin ? order.phone : (order.masked ? order.phone : maskPhone(order.phone));
+            var dispAddress = isAdmin ? order.address : (order.masked ? order.address : maskAddress(order.address));
+            var dispMemo = isAdmin ? order.memo : (order.masked ? order.memo : '*** (마스킹됨)');
             var flowHtml = STATUSES.map(function(st, i){
               var arrow = i > 0 && i < STATUSES.length - 1 ? '<span class="arrow" aria-hidden="true">→</span>' : '';
               return arrow + '<button type="button" class="step-btn" data-status="' + st + '"' +
@@ -1561,7 +1902,7 @@
                 '<span>주소 ' + esc(dispAddress) + '</span>' +
                 (order.memo ? '<span>요청사항 ' + esc(dispMemo) + '</span>' : '') +
                 (order.updatedAt ? '<span>수정 ' + fmtDate(order.updatedAt) + '</span>' : '') +
-                '<span>' + (order.pwHash
+                '<span>' + ((order.hasPassword || order.pwHash)
                   ? '주문 비밀번호 등록됨 · 수정·취소는 주문 비밀번호 확인, 상태 변경·삭제는 관리자 로그인 필요'
                   : '주문 비밀번호 미등록 · 수정·취소는 관리자 문의, 상태 변경·삭제는 관리자 로그인 필요') + '</span>' +
               '</div>' +
@@ -1592,6 +1933,17 @@
                   return;
                 }
                 function applyStatus(){
+                  if (SERVER_MODE){
+                    apiPost_({ action: 'admin_update', admin_hash: adminHash, order_id: order.id, status: next })
+                      .then(function(){
+                        showToast(maskName(order.name) + ' 주문 상태가 ' + next + '(으)로 바뀌었습니다.');
+                        return refreshOrders_();
+                      })
+                      .catch(function(err){
+                        noticeModal('상태를 바꾸지 못했습니다', (err && err.message) ? err.message : '잠시 후 다시 시도해 주세요.');
+                      });
+                    return;
+                  }
                   order.status = next;
                   order.updatedAt = Date.now();
                   saveOrders();
@@ -1635,6 +1987,17 @@
                   return;
                 }
                 askPassword(order, '취소', function(){
+                  if (SERVER_MODE){
+                    apiPost_({ action: 'update_by_user', order_id: order.id, pw_hash: order._pwProof || '', status: '취소' })
+                      .then(function(){
+                        showToast(maskName(order.name) + ' 님 주문이 취소됐습니다.');
+                        return refreshOrders_();
+                      })
+                      .catch(function(err){
+                        noticeModal('주문을 취소하지 못했습니다', (err && err.message) ? err.message : '잠시 후 다시 시도해 주세요.');
+                      });
+                    return;
+                  }
                   order.status = '취소';
                   order.updatedAt = Date.now();
                   saveOrders();
@@ -1651,6 +2014,17 @@
                 confirmModal('주문을 삭제할까요?',
                   maskName(order.name) + ' 님 주문이 목록에서 완전히 삭제됩니다. 삭제한 주문은 되돌릴 수 없습니다.',
                   '주문 삭제', function(){
+                    if (SERVER_MODE){
+                      apiPost_({ action: 'admin_delete', admin_hash: adminHash, order_id: order.id })
+                        .then(function(){
+                          showToast('주문이 삭제됐습니다.');
+                          return refreshOrders_();
+                        })
+                        .catch(function(err){
+                          noticeModal('주문을 삭제하지 못했습니다', (err && err.message) ? err.message : '잠시 후 다시 시도해 주세요.');
+                        });
+                      return;
+                    }
                     orders = orders.filter(function(o){ return o.id !== order.id; });
                     saveOrders();
                     renderOrders();
@@ -1688,15 +2062,34 @@
           var salt = makeSalt();
           addBtn.disabled = true;
           hashPassword(password, salt).then(function(pwHash){
+            var itemPayload = items.map(function(s){
+              return { name: s.name, unit: s.unit, lo: s.lo, hi: s.hi, qty: s.qty };
+            });
+            if (SERVER_MODE){
+              return apiPost_({
+                action: 'create',
+                name: name, phone: phone, address: address, memo: memo,
+                pw_salt: salt, pw_hash: pwHash,
+                items: itemPayload
+              }).then(function(){
+                activeFilter = '전체';
+                form.reset();
+                cards.forEach(function(card){ card.querySelector('output').textContent = '0'; });
+                render();
+                showToast(maskName(name) + ' 님 주문이 주문판에 접수됐습니다. 목록에서는 개인정보가 마스킹되어 표시됩니다.');
+                return refreshOrders_().then(function(){
+                  ordersEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+              });
+            }
             orders.unshift({
               id: 'ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
               createdAt: Date.now(),
               name: name, phone: phone, address: address, memo: memo,
               status: '접수',
               pwSalt: salt, pwHash: pwHash,
-              items: items.map(function(s){
-                return { name: s.name, unit: s.unit, lo: s.lo, hi: s.hi, qty: s.qty };
-              })
+              hasPassword: true,
+              items: itemPayload
             });
             saveOrders();
             activeFilter = '전체';
@@ -1704,18 +2097,27 @@
             form.reset();
             cards.forEach(function(card){ card.querySelector('output').textContent = '0'; });
             render();
-            showToast(maskName(name) + ' 님 주문이 접수 목록에 추가됐습니다. 목록에서는 개인정보가 마스킹되어 표시됩니다.');
+            showToast(maskName(name) + ' 님 주문이 주문판에 접수됐습니다. 목록에서는 개인정보가 마스킹되어 표시됩니다.');
             ordersEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }).catch(function(){
-            formError.textContent = '비밀번호를 안전하게 저장할 수 없어 주문을 등록하지 못했습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
+          }).catch(function(err){
+            formError.textContent = SERVER_MODE
+              ? ((err && err.message) ? err.message : '주문을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.')
+              : '비밀번호를 안전하게 저장할 수 없어 주문을 등록하지 못했습니다. 보안 연결(HTTPS)에서 다시 시도해 주세요.';
             formError.classList.add('show');
             render();
           });
         });
 
+        renderApiBadge_();
         render();
         renderAdminBar();
         renderOrders();
+        if (SERVER_MODE){
+          ordersLoading = true;
+          renderOrders();
+          refreshOrders_();
+          refreshAdminInfo_();
+        }
       })();
     </script>
   </body>
